@@ -955,8 +955,13 @@ test("an inactive Circle does not refetch, because it cannot change", async ({
     // Counted, not compared. A frozen roster shows the same numbers whether or
     // not it refetched, so asserting the numbers are unchanged would pass on a
     // page that hammers the server every time you look at it.
+    //
+    // Prefetches are not refetches. A production build prefetches the tab links
+    // on its own, which `next dev` never does, so counting them fails only
+    // under `E2E_PROD`. `router.refresh()` does not send this header.
     let requests = 0
     p.on("request", (r) => {
+      if (r.headers()["next-router-prefetch"]) return
       if (r.url().includes(`/circles/${s.groupId}`)) requests += 1
     })
 
