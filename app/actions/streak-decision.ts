@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { requireUser } from "@/lib/supabase/require-user"
 import { toMessage, type ActionResult } from "@/lib/errors"
 
 /**
@@ -39,11 +39,9 @@ export async function resolveStreakDecision(
     return { ok: false, error: "Pick one of the two options." }
   }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase } = session.data
 
   const { error } = await supabase.rpc("resolve_streak_decision", {
     p_group_id: groupId,

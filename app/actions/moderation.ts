@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
+import { requireUser } from "@/lib/supabase/require-user"
 import { enforce } from "@/lib/ratelimit"
 import { containsProfanity } from "@/lib/profanity"
 import { parseCheckinReference } from "@/lib/report-reference"
@@ -80,11 +81,9 @@ export async function blockUser(
   const targetId = formData.get("userId")?.toString() ?? ""
   if (!targetId) return { ok: false, error: "Missing account." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   // Checked here as well as by the CHECK, because a constraint violation is a
   // bare `23514` that `toMessage` renders as "That value isn't allowed."
@@ -166,11 +165,9 @@ export async function unblockUser(
   const targetId = formData.get("userId")?.toString() ?? ""
   if (!targetId) return { ok: false, error: "Missing account." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   const { error } = await supabase
     .from("user_blocks")
@@ -251,11 +248,9 @@ export async function reportContent(
     return { ok: false, error: "Please reword that." }
   }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   if (reportedUserId === user.id) {
     return { ok: false, error: "You can't report yourself." }

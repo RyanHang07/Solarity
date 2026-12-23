@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { requireUser } from "@/lib/supabase/require-user"
 import { getCheckinDate } from "@/lib/supabase/checkin-date"
 import { enforce } from "@/lib/ratelimit"
 import { toMessage, type ActionResult } from "@/lib/errors"
@@ -34,11 +34,9 @@ export async function checkIn(
     return { ok: false, error: `Notes are limited to ${NOTE_MAX} characters.` }
   }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   try {
     await enforce("checkIn", user.id)
@@ -97,11 +95,9 @@ export async function undoCheckIn(
   const goalId = formData.get("goalId")?.toString() ?? ""
   if (!goalId) return { ok: false, error: "Missing goal." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase } = session.data
 
   const today = await getCheckinDate(supabase)
   if (!today) return { ok: false, error: "Couldn't work out today's date." }
@@ -176,11 +172,9 @@ export async function setNoteSharing(
   const groupId = formData.get("groupId")?.toString() ?? ""
   if (!entryId) return { ok: false, error: "Missing check-in." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase } = session.data
 
   const { data, error } = await supabase
     .from("progress_entries")
@@ -227,11 +221,9 @@ export async function setNoteSharing(
 export async function attachCheckinPhoto(entryId: string): Promise<ActionResult> {
   if (!entryId) return { ok: false, error: "Missing check-in." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   try {
     await enforce("photoUpload", user.id)
@@ -281,11 +273,9 @@ export async function attachCheckinPhoto(entryId: string): Promise<ActionResult>
 export async function removeCheckinPhoto(entryId: string): Promise<ActionResult> {
   if (!entryId) return { ok: false, error: "Missing check-in." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase } = session.data
 
   const { data: entry } = await supabase
     .from("progress_entries")

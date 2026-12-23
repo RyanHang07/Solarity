@@ -2,7 +2,8 @@
 
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
-import { createClient, createAdminClient } from "@/lib/supabase/server"
+import { createAdminClient } from "@/lib/supabase/server"
+import { requireUser } from "@/lib/supabase/require-user"
 import { enforce } from "@/lib/ratelimit"
 import { containsProfanity } from "@/lib/profanity"
 import { toMessage, type ActionResult } from "@/lib/errors"
@@ -25,11 +26,9 @@ export async function completeOnboarding(
   const username = formData.get("username")?.toString().trim() ?? ""
   const timezone = formData.get("timezone")?.toString().trim() ?? ""
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   // Cheap local checks first, so a rejected attempt costs no allowance.
   // Picking a username is guess-and-retry by nature; charging for each guess
@@ -127,11 +126,9 @@ export async function acceptTerms(
 ): Promise<ActionResult> {
   const next = safeRedirect(formData.get("next")?.toString())
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase } = session.data
 
   const { error } = await supabase.rpc("accept_terms", {
     p_version: TERMS_VERSION,
@@ -178,11 +175,9 @@ export async function saveFirstGoal(
   prev: ActionResult | null,
   formData: FormData,
 ): Promise<ActionResult> {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   const chosen = formData.get("sun")?.toString() ?? ""
   if (isSunPresetId(chosen)) {

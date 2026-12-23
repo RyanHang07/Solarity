@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { createClient, createAdminClient } from "@/lib/supabase/server"
+import { requireUser } from "@/lib/supabase/require-user"
 import { enforce } from "@/lib/ratelimit"
 import { containsProfanity } from "@/lib/profanity"
 import { AVATAR_BUCKET, AVATAR_URL_TTL_SECONDS, avatarKey } from "@/lib/avatar"
@@ -47,11 +48,9 @@ export async function updateUsername(
 ): Promise<ActionResult> {
   const username = formData.get("username")?.toString().trim() ?? ""
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   if (!USERNAME_RE.test(username)) {
     return { ok: false, error: "3–30 characters, letters, numbers and underscores only." }
@@ -133,11 +132,9 @@ export async function updateTimezone(
   const timezone = formData.get("timezone")?.toString().trim() ?? ""
   if (!timezone) return { ok: false, error: "Pick a timezone." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase } = session.data
 
   const { error } = await supabase.rpc("set_checkin_timezone", {
     p_timezone: timezone,
@@ -172,11 +169,9 @@ export async function updateTodayScreenMode(
     return { ok: false, error: "Pick one of the three options." }
   }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   // `.eq("user_id", …)` alongside the policy rather than instead of it, and
   // `.select()` because RLS filters silently: without a returned row there is no
@@ -223,11 +218,9 @@ export async function pendingTimezone(): Promise<string | null> {
 export async function exportUserData(): Promise<
   { ok: true; data: unknown } | { ok: false; error: string }
 > {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase } = session.data
 
   const { data, error } = await supabase.rpc("export_user_data")
   if (error) return { ok: false, error: toMessage(error) }
@@ -252,11 +245,9 @@ export async function updatePushShowsCircleName(
   // rather than a missing field.
   const show = formData.get("show") === "on"
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   const { data, error } = await supabase
     .from("users")
@@ -299,11 +290,9 @@ export async function updateStatsVisibility(
   // outcomes is the one a missing field produces.
   const visible = formData.get("visible") === "on"
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   const { data, error } = await supabase
     .from("user_lifetime_stats")
@@ -351,11 +340,9 @@ export async function setAvatar(
   // what a missing field produces.
   const clearing = formData.get("clear") === "on"
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   if (!clearing) {
     /**
@@ -455,11 +442,9 @@ export async function deleteAccount(
   _prev: ActionResult | null,
   formData: FormData,
 ): Promise<ActionResult> {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   /**
    * **The typed confirmation is checked on the server, not only in the panel.**
@@ -556,11 +541,9 @@ export async function updateNotificationPrefs(
   _prev: ActionResult | null,
   formData: FormData,
 ): Promise<ActionResult> {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   const { data, error } = await supabase
     .from("users")
