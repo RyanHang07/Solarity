@@ -2484,9 +2484,9 @@
     "semantic_hash": ""
   },
   "components/landing/solar-hero.tsx": {
-    "mtime": 1789181585.957961,
-    "seen": 1798049983.7022731,
-    "ast_hash": "072f505fc59ef67297b5ebfe247de706",
+    "mtime": 1798053576.3114843,
+    "seen": 1798053694.7505338,
+    "ast_hash": "c12d5ebe7067dc2a558d2acda31c8da4",
     "semantic_hash": ""
   },
   "components/marks/accents.tsx": {
@@ -2613,6 +2613,60 @@
     "mtime": 1798050802.5819225,
     "seen": 1798050978.8812685,
     "ast_hash": "7a4b0a6d2504ed161c2f5e6886fa3cd3",
+    "semantic_hash": ""
+  },
+  "components/landing/hero-scene/config.ts": {
+    "mtime": 1798053557.0421472,
+    "seen": 1798053694.7505338,
+    "ast_hash": "00b4362cecb080e9e2d6598d2404a4d3",
+    "semantic_hash": ""
+  },
+  "components/landing/hero-scene/goal-label.ts": {
+    "mtime": 1798053557.0451446,
+    "seen": 1798053694.7505338,
+    "ast_hash": "786ac0089569922d1c80c81c7366db61",
+    "semantic_hash": ""
+  },
+  "components/landing/hero-scene/kit.ts": {
+    "mtime": 1798053557.0431435,
+    "seen": 1798053694.7505338,
+    "ast_hash": "e26e9eaa71f0a0650ef361834f028fc3",
+    "semantic_hash": ""
+  },
+  "components/landing/hero-scene/planets.ts": {
+    "mtime": 1798053576.3104832,
+    "seen": 1798053694.7505338,
+    "ast_hash": "5261eb86d28b151c1bf2f39f5256cec8",
+    "semantic_hash": ""
+  },
+  "components/landing/hero-scene/pointer.ts": {
+    "mtime": 1798053557.0451446,
+    "seen": 1798053694.7505338,
+    "ast_hash": "17fde0d7cc85e0affb05456ed81a957d",
+    "semantic_hash": ""
+  },
+  "components/landing/hero-scene/scene.ts": {
+    "mtime": 1798053576.3114843,
+    "seen": 1798053694.7505338,
+    "ast_hash": "e62a73a39af65f8430691d7eca80e654",
+    "semantic_hash": ""
+  },
+  "components/landing/hero-scene/stars.ts": {
+    "mtime": 1798053557.0441482,
+    "seen": 1798053694.7505338,
+    "ast_hash": "550864c92d8661ee2c4f663a41f4a95b",
+    "semantic_hash": ""
+  },
+  "components/landing/hero-scene/sun.ts": {
+    "mtime": 1798053557.0431435,
+    "seen": 1798053694.7505338,
+    "ast_hash": "85f344d73be15fa7cd7f91c76fa3f842",
+    "semantic_hash": ""
+  },
+  "components/landing/hero-scene/textures.ts": {
+    "mtime": 1798053557.0431435,
+    "seen": 1798053694.7505338,
+    "ast_hash": "5b4a9a9c5a742cf8cfb79e410fe0ce8e",
     "semantic_hash": ""
   }
 }

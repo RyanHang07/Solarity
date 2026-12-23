@@ -66,8 +66,9 @@ app/
   manifest.ts       web app manifest
 components/
   auth/             AuthShell, GoogleButton
-  landing/          the five-act landing and its canvas hero. Cloned from the
-                    catalog by scripts/port-landing.mjs
+  landing/          the five-act landing and its canvas hero. `solar-hero.tsx`
+                    is the component; `hero-scene/` is what it draws, and
+                    `hero-scene/config.ts` holds every tunable number
   marks/            the SVG glyphs and the corner/tick accents
   onboarding/       OnboardingShell
   shell/            AppNavDesktop, AppNavMobile
