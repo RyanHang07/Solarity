@@ -4,11 +4,9 @@ import {
   FX_BURST_MS,
   FX_DAY_CLOSED_MS,
   FX_SHINE_MS,
-  ORBIT_REFIT_MS,
   SUN_DISPLAY_SCALE,
 } from "../constants";
 import { nebulaReach } from "../systems/nebulaClusters";
-import { OrbitRefitCoordinator } from "../systems/orbitRefitCoordinator";
 import {
   appearKind,
   burstKind,
@@ -20,10 +18,8 @@ import {
   createOrbitBody,
   effectiveOrbitRadius,
   flattenFromTilt,
-  lerpOrbitRadii,
   orbitSpeedScale,
   poseOrbits,
-  snapOrbitRadii,
   tickOrbits,
   type OrbitBody,
 } from "../systems/OrbitSystem";
@@ -34,6 +30,7 @@ import type {
   ViewRotation,
 } from "../types";
 import { paintOrbitRingAtRadius, type OrbitRing } from "./OrbitPaths";
+import { OrbitRefit } from "./OrbitRefit";
 import {
   createPlanet,
   paintBeltLook,
@@ -152,7 +149,7 @@ export class SolarSystem {
   private orbitPaths: Container | null = null;
   private readonly orbitRingGraphics = new Map<string, Graphics>();
   private readonly orbitAmounts = new Map<string, number>();
-  private readonly orbitRefit = new OrbitRefitCoordinator();
+  private readonly orbitRefit: OrbitRefit;
   private orbitWarmMs = 0;
   private displayGrowth = 0;
 
@@ -167,10 +164,6 @@ export class SolarSystem {
   private phaseAlign = 0;
   private phaseTarget = 0;
 
-  /** Where the outermost orbit is, and where it is being drawn mid-refit. */
-  private targetReach = 160;
-  private displayReach = 160;
-
   /**
    * The member this system belongs to. **Every FX key this system creates is
    * scoped by it**, so two people's planets cannot cancel each other's
@@ -179,7 +172,6 @@ export class SolarSystem {
   readonly id: string;
 
   private readonly dayClosedFx: string;
-  private readonly orbitRefitFx: string;
 
   constructor(
     private readonly host: SystemHost,
@@ -192,7 +184,14 @@ export class SolarSystem {
   ) {
     this.id = data.id;
     this.dayClosedFx = dayClosedKind(data.id);
-    this.orbitRefitFx = orbitRefitKind(data.id);
+    this.orbitRefit = new OrbitRefit(
+      host,
+      {
+        bodies: () => this.orbits,
+        paintRings: (flatten) => this.paintAllOrbitRings(flatten),
+      },
+      orbitRefitKind(data.id),
+    );
     this.sunConfig = data.sun;
     this.planets = data.planets;
     this.dayClosed = Boolean(data.dayClosed);
@@ -262,11 +261,11 @@ export class SolarSystem {
   }
 
   getTargetReach(): number {
-    return this.targetReach;
+    return this.orbitRefit.getTargetReach();
   }
 
   getDisplayReach(): number {
-    return this.displayReach;
+    return this.orbitRefit.getDisplayReach();
   }
 
   // ── build and teardown ────────────────────────────────────────────────────
@@ -297,8 +296,7 @@ export class SolarSystem {
     });
 
     this.applyView();
-    this.targetReach = nebulaReach(this.planets);
-    this.displayReach = this.targetReach;
+    this.orbitRefit.setReach(nebulaReach(this.planets));
     this.applySunScale();
   }
 
@@ -623,120 +621,22 @@ export class SolarSystem {
     burstIds: readonly string[],
     nextReach: number,
   ): void {
-    this.snapInFlightOrbitRefit();
-    const schedule = this.orbitRefit.schedule(
-      targets,
-      burstIds,
-      this.displayReach,
-      nextReach,
-      (planetId) => {
-        const body = this.orbitBodyFor(planetId);
-        return body ? effectiveOrbitRadius(body) : undefined;
-      },
-    );
-    this.targetReach = nextReach;
-    if (schedule === "immediate") {
-      this.startOrbitRefit();
-    }
+    this.orbitRefit.schedule(targets, burstIds, nextReach);
   }
 
   snapOrbitTargets(
     targets: ReadonlyMap<string, number>,
     nextReach: number,
   ): void {
-    this.orbitRefit.clear();
-    for (const body of this.orbits) {
-      const nextRadius = targets.get(body.id);
-      if (nextRadius !== undefined) {
-        body.orbitRadius = nextRadius;
-      }
-    }
-    snapOrbitRadii(this.orbits, targets);
-    this.targetReach = nextReach;
-    this.paintAllOrbitRings(flattenFromTilt(this.host.view.tilt));
+    this.orbitRefit.snapTo(targets, nextReach);
   }
 
   isWaitingForBurst(): boolean {
     return this.orbitRefit.isWaitingForBurst();
   }
 
-  private snapInFlightOrbitRefit(): void {
-    if (!this.host.hasFx(this.orbitRefitFx)) {
-      return;
-    }
-    this.host.cancelFx(this.orbitRefitFx);
-    const targets = this.orbitRefit.toById();
-    if (targets.size > 0) {
-      snapOrbitRadii(this.orbits, targets);
-    } else {
-      snapOrbitRadii(this.orbits);
-    }
-    this.paintAllOrbitRings(flattenFromTilt(this.host.view.tilt));
-  }
-
   maybeStartPendingOrbitRefit(): void {
-    if (this.host.hasFx(this.orbitRefitFx)) {
-      return;
-    }
-    if (!this.orbitRefit.shouldStartRefit() || this.host.hasActiveBurstFx()) {
-      return;
-    }
-    this.startOrbitRefit();
-  }
-
-  private startOrbitRefit(): void {
-    if (this.host.hasFx(this.orbitRefitFx)) {
-      return;
-    }
-
-    const fromRadii = this.orbitRefit.fromById();
-    const toRadii = this.orbitRefit.toById();
-    if (fromRadii.size === 0 || toRadii.size === 0) {
-      return;
-    }
-
-    this.targetReach = this.orbitRefit.reachTo();
-
-    if (this.host.reducedMotion) {
-      snapOrbitRadii(this.orbits, toRadii);
-      this.displayReach = this.targetReach;
-      this.host.reachSettled();
-      poseOrbits(this.orbits, this.host.view);
-      this.paintAllOrbitRings(flattenFromTilt(this.host.view.tilt));
-      this.orbitRefit.complete();
-      return;
-    }
-
-    this.host.cancelFx(this.orbitRefitFx);
-
-    const flatten = flattenFromTilt(this.host.view.tilt);
-    const stepFit = this.host.beginReachAnimation();
-    const refitFromReach = this.orbitRefit.reachFrom();
-    const refitToReach = this.orbitRefit.reachTo();
-
-    const stepRefit = (t: number): void => {
-      lerpOrbitRadii(this.orbits, fromRadii, t, toRadii);
-      this.displayReach = refitFromReach + (refitToReach - refitFromReach) * t;
-      this.paintAllOrbitRings(flatten);
-      poseOrbits(this.orbits, this.host.view);
-      stepFit(t);
-    };
-
-    stepRefit(0);
-
-    this.host.playFx(
-      ORBIT_REFIT_MS,
-      stepRefit,
-      () => {
-        snapOrbitRadii(this.orbits, toRadii);
-        this.displayReach = this.targetReach;
-        this.orbitRefit.complete();
-        this.host.endReachAnimation();
-        this.paintAllOrbitRings(flatten);
-        poseOrbits(this.orbits, this.host.view);
-      },
-      this.orbitRefitFx,
-    );
+    this.orbitRefit.maybeStartPending();
   }
 
   // ── planets ───────────────────────────────────────────────────────────────
@@ -942,7 +842,6 @@ export class SolarSystem {
         stepBurst(1);
         this.detachPlanet(planetId);
         this.orbitRefit.burstFinished(planetId);
-        this.maybeStartPendingOrbitRefit();
       },
       burstKind(this.id, planetId),
     );

@@ -2142,9 +2142,9 @@
     "semantic_hash": "6f393ab133d1af721f7e7bd869c47693"
   },
   "lib/galaxy/scene/Galaxy.ts": {
-    "mtime": 1798049821.438418,
-    "seen": 1798049983.7022731,
-    "ast_hash": "d47686b127b92c21f4f768f7b1f9ee32",
+    "mtime": 1798054303.2151132,
+    "seen": 1798054341.5303035,
+    "ast_hash": "53974aaa57aa80c4b8963d9a538f6496",
     "semantic_hash": ""
   },
   "lib/galaxy/scene/Nebula.ts": {
@@ -2202,9 +2202,9 @@
     "semantic_hash": ""
   },
   "lib/galaxy/scene/SolarSystem.ts": {
-    "mtime": 1798049821.4394176,
-    "seen": 1798049983.7022731,
-    "ast_hash": "da204ae4f70d967be8256af763f1e3ee",
+    "mtime": 1798054303.236112,
+    "seen": 1798054341.5303035,
+    "ast_hash": "964299c6021630246a4a8218d73d1008",
     "semantic_hash": ""
   },
   "lib/galaxy/scene/Starfield.ts": {
@@ -2667,6 +2667,18 @@
     "mtime": 1798053557.0431435,
     "seen": 1798053694.7505338,
     "ast_hash": "5b4a9a9c5a742cf8cfb79e410fe0ce8e",
+    "semantic_hash": ""
+  },
+  "lib/galaxy/scene/CameraRig.ts": {
+    "mtime": 1798054312.0531287,
+    "seen": 1798054341.5303035,
+    "ast_hash": "24b4946ab10a7e8969d3833397ea9a3b",
+    "semantic_hash": ""
+  },
+  "lib/galaxy/scene/OrbitRefit.ts": {
+    "mtime": 1798053884.9785151,
+    "seen": 1798054341.5303035,
+    "ast_hash": "9343f9f40876e37bf0431201e72fd0d4",
     "semantic_hash": ""
   }
 }

@@ -3,9 +3,6 @@ import type { Particle } from "pixi.js";
 import {
   COMPACT_ORBIT_LEGIBILITY,
   COMPACT_STAR_SCALE,
-  CAMERA_AUTOFIT_PAN_THRESHOLD,
-  CAMERA_AUTOFIT_ZOOM_EPSILON,
-  CAMERA_FIT_MS,
   DEFAULT_COMPACT_TILT,
   DEFAULT_COMPACT_YAW,
   DEFAULT_ROLL,
@@ -15,8 +12,6 @@ import {
   FX_BURST_MS,
   FX_DAY_CLOSED_MS,
   FX_NEBULA_MS,
-  MAX_CAMERA_ZOOM,
-  MIN_CAMERA_ZOOM,
   isCompactLayout,
 } from "../constants";
 import { createSphereShadeTexture } from "../render/sphereShade";
@@ -37,7 +32,6 @@ import {
 import { FxQueue } from "../systems/fxQueue";
 import { nebulaReach, nebulaSignature } from "../systems/nebulaClusters";
 import {
-  CAMERA_FIT_KIND,
   NEBULA_BIRTH_KIND,
   planSnapshotFx,
   SKY_CLOSED_KIND,
@@ -56,6 +50,7 @@ import type {
   SystemConfig,
   ViewRotation,
 } from "../types";
+import { CameraRig } from "./CameraRig";
 import { createNebula, tickNebula } from "./Nebula";
 import { playAchieveCelebration } from "./planetSurfaceMotion";
 import { galaxyPaletteFor } from "../galaxyPalette";
@@ -158,8 +153,9 @@ const SUN_CLEARANCE = 2.5;
  *
  * ## What stayed here, deliberately
  *
- * **The camera and the fit.** One canvas, one camera, and a fit that has to
- * frame every system at once rather than any one of them.
+ * **The camera and the fit**, through `CameraRig`. One canvas, one camera, and a
+ * fit that has to frame every system at once rather than any one of them. This
+ * class measures the cluster; the rig decides what to do about it.
  *
  * **The achieve burst.** It spawns stars into the starfield, a burst into the
  * ambience, and a ring on this root. A system contributes the origin and its
@@ -213,13 +209,7 @@ export class Galaxy {
   private readonly nebulaLayoutSeed =
     (Math.imul(Date.now() ^ 0x6c8e9cf5, 0x9e3779b1) >>> 0) || 1;
   private readonly fx = new FxQueue();
-  private baseFitScale = 1;
-  private displayBaseFitScale = 1;
-  private clusterReachValue = 160;
-  private cameraInteracting = false;
-  private camera: GalaxyCamera = { panX: 0, panY: 0, zoom: 1 };
-  /** The member the camera is framing, or `null` for the whole Circle. */
-  private focusedId: string | null = null;
+  private readonly rig: CameraRig;
   /** Radians per second for the nebula layer. Counter to the starfield. */
   private nebulaSpin = 0;
   /** The light between the suns when every member has finished. */
@@ -259,6 +249,18 @@ export class Galaxy {
     this.root.cursor = "grab";
     this.root.hitArea = new Rectangle(0, 0, opts.width, opts.height);
     this.host = this.makeHost();
+    this.rig = new CameraRig({
+      reducedMotion: this.reducedMotion,
+      viewport: () => ({ width: this.width, height: this.height }),
+      measureReach: () => this.measureClusterReach(),
+      place: (scale, x, y) => {
+        this.cluster?.scale.set(scale);
+        this.cluster?.position.set(x, y);
+      },
+      playFx: (duration, update, finish, kind) =>
+        this.playFx(duration, update, finish, kind),
+      cancelFx: (kind) => this.fx.cancel(kind),
+    });
     this.rebuild();
   }
 
@@ -288,7 +290,7 @@ export class Galaxy {
       onPlanetSelect: (planetId) => this.onPlanetSelect?.(planetId),
       onSystemSelect: (systemId) => this.onSystemSelect?.(systemId),
       onSystemHover: (systemId, x, y) => this.onSystemHover?.(systemId, x, y),
-      reachSettled: () => this.reachSettled(),
+      reachSettled: () => this.settleReach(false),
       beginReachAnimation: () => this.beginReachAnimation(),
       endReachAnimation: () => this.endReachAnimation(),
       beginPlanetBurst: (planetId, origin, removed) =>
@@ -555,7 +557,7 @@ export class Galaxy {
     this.systems.delete(id);
     // Focus cannot outlive its subject: a camera framing a member who left
     // would sit staring at an empty slot with no way to explain itself.
-    if (this.focusedId === id) {
+    if (this.rig.getFocused() === id) {
       this.focusSystem(null);
     }
   }
@@ -634,10 +636,7 @@ export class Galaxy {
      * backdrop covers the frame whatever the fit and zoom happen to be. Without
      * it a small Circle on a small panel left canvas showing around the galaxy.
      */
-    const clusterScale = Math.max(
-      0.001,
-      this.displayBaseFitScale * this.camera.zoom,
-    );
+    const clusterScale = Math.max(0.001, this.rig.clusterScale());
     const minSpan = Math.hypot(this.width, this.height) / clusterScale;
     this.core.layout(
       this.measureClusterReach(),
@@ -788,33 +787,6 @@ export class Galaxy {
 
   // ── camera and fit ────────────────────────────────────────────────────────
 
-  private applyCamera(): void {
-    if (!this.cluster) {
-      return;
-    }
-    this.cluster.scale.set(this.displayBaseFitScale * this.camera.zoom);
-    this.cluster.position.set(
-      this.width / 2 + this.camera.panX,
-      this.height / 2 + this.camera.panY,
-    );
-  }
-
-  private shouldAutoFitCamera(): boolean {
-    if (this.cameraInteracting) {
-      return false;
-    }
-    return (
-      Math.abs(this.camera.panX) < CAMERA_AUTOFIT_PAN_THRESHOLD &&
-      Math.abs(this.camera.panY) < CAMERA_AUTOFIT_PAN_THRESHOLD &&
-      Math.abs(this.camera.zoom - 1) < CAMERA_AUTOFIT_ZOOM_EPSILON
-    );
-  }
-
-  private fitScaleForReach(reach: number): number {
-    const span = Math.min(this.width, this.height);
-    return Math.min(1, (span * 0.44) / Math.max(reach, 1));
-  }
-
   /**
    * How far the whole cluster extends — the furthest edge of any system, not
    * the sum and not the largest one's reach. Either would frame the wrong
@@ -843,98 +815,45 @@ export class Galaxy {
   }
 
   private settleReach(animating: boolean): void {
-    this.clusterReachValue = this.measureClusterReach();
-    this.baseFitScale = this.fitScaleForReach(this.clusterReachValue);
-    if (animating && !this.reducedMotion) {
-      return;
+    if (this.rig.settle(animating)) {
+      this.applyNebulaReachScale();
+      this.layoutCore();
     }
-    this.displayBaseFitScale = this.baseFitScale;
-    this.applyCamera();
-    this.applyNebulaReachScale();
-    this.layoutCore();
   }
 
-  /** A system's reach changed and is not animating. Refit now. */
-  private reachSettled(): void {
-    this.settleReach(false);
-  }
-
-  /**
-   * A refit is starting. Capture the fit this animation interpolates from, and
-   * hand back the stepper the system calls each frame.
-   */
+  /** A refit is starting. Returns the stepper the system calls each frame. */
   private beginReachAnimation(): (t: number) => void {
-    this.fx.cancel(CAMERA_FIT_KIND);
-    const fitStart = this.displayBaseFitScale;
-    const autoFit = this.shouldAutoFitCamera();
+    const stepFit = this.rig.beginReachAnimation();
     return (t: number) => {
-      // Re-measured each frame: with several systems, one of them animating
-      // changes the cluster's extent as it goes.
-      const fitTo = this.fitScaleForReach(this.measureClusterReach());
-      if (autoFit) {
-        this.displayBaseFitScale = fitStart + (fitTo - fitStart) * t;
-      }
-      this.applyCamera();
+      stepFit(t);
       this.applyNebulaReachScale();
     };
   }
 
   private endReachAnimation(): void {
-    this.clusterReachValue = this.measureClusterReach();
-    const fitTo = this.fitScaleForReach(this.clusterReachValue);
-    this.baseFitScale = fitTo;
-    if (this.shouldAutoFitCamera()) {
-      this.displayBaseFitScale = fitTo;
-    }
-    this.applyCamera();
+    this.rig.endReachAnimation();
     this.applyNebulaReachScale();
   }
 
   getCamera(): GalaxyCamera {
-    return { ...this.camera };
+    return this.rig.getCamera();
   }
 
   panBy(dx: number, dy: number): void {
-    this.fx.cancel(CAMERA_FIT_KIND);
-    this.camera.panX += dx;
-    this.camera.panY += dy;
-    this.applyCamera();
+    this.rig.panBy(dx, dy);
   }
 
   zoomBy(factor: number): void {
-    this.fx.cancel(CAMERA_FIT_KIND);
-    this.camera.zoom = Math.min(
-      MAX_CAMERA_ZOOM,
-      Math.max(MIN_CAMERA_ZOOM, this.camera.zoom * factor),
-    );
-    this.applyCamera();
+    this.rig.zoomBy(factor);
   }
 
-  /**
-   * Back to the framing the sky opened with.
-   *
-   * **It clears the focused system too, and that is not tidiness.** Focus is a
-   * camera state that the *caller* also reads: `mountGalaxy` toggles on
-   * `getFocusedSystem() === systemId`, so a reset that moved the camera home
-   * while still reporting a focused member left the next tap on that member's
-   * sun asking to pull *back out* — from a view that was already out. The
-   * member you tapped would do nothing, and only that member.
-   */
   resetCamera(): void {
-    this.fx.cancel(CAMERA_FIT_KIND);
-    this.focusedId = null;
-    this.camera = { panX: 0, panY: 0, zoom: 1 };
-    this.applyCamera();
+    this.rig.reset();
   }
 
   setCameraInteracting(active: boolean): void {
-    this.cameraInteracting = active;
-    if (active) {
-      this.fx.cancel(CAMERA_FIT_KIND);
-    }
+    this.rig.setInteracting(active);
   }
-
-  // ── focus ─────────────────────────────────────────────────────────────────
 
   /**
    * Fly the camera to one member's system, or back out to the whole Circle.
@@ -957,65 +876,23 @@ export class Galaxy {
    * own sun from being centred.
    */
   focusSystem(systemId: string | null): void {
-    const target = systemId === null ? null : this.systems.get(systemId);
-    if (systemId !== null && !target) {
+    if (systemId === null) {
+      this.rig.focus(null);
       return;
     }
-    this.focusedId = target ? systemId : null;
-
-    const to = target
-      ? this.cameraForSystem(target)
-      : { panX: 0, panY: 0, zoom: 1 };
-    const from = { ...this.camera };
-
-    this.fx.cancel(CAMERA_FIT_KIND);
-    this.playFx(
-      CAMERA_FIT_MS,
-      (t) => {
-        this.camera = {
-          panX: from.panX + (to.panX - from.panX) * t,
-          panY: from.panY + (to.panY - from.panY) * t,
-          zoom: from.zoom + (to.zoom - from.zoom) * t,
-        };
-        this.applyCamera();
-      },
-      () => {
-        this.camera = { ...to };
-        this.applyCamera();
-      },
-      CAMERA_FIT_KIND,
-    );
+    const system = this.systems.get(systemId);
+    if (!system) {
+      return;
+    }
+    this.rig.focus({
+      id: systemId,
+      slot: this.slotFor(systemId),
+      reach: system.getTargetReach() * clusterSystemScale(this.systems.size),
+    });
   }
 
   getFocusedSystem(): string | null {
-    return this.focusedId;
-  }
-
-  /**
-   * The camera that frames one system.
-   *
-   * Zoom is chosen so the system's own reach fills the same fraction of the
-   * viewport a solo galaxy does, then clamped — **so focusing a member of a
-   * ten-person Circle lands on roughly the picture they would see alone**,
-   * which is the whole point of going there.
-   */
-  private cameraForSystem(system: SolarSystem): GalaxyCamera {
-    const slot = this.slotFor(system.id);
-    const systemScale = clusterSystemScale(this.systems.size);
-    const drawnReach = Math.max(1, system.getTargetReach() * systemScale);
-    const span = Math.min(this.width, this.height);
-
-    const wanted = (span * 0.44) / (drawnReach * this.displayBaseFitScale);
-    const zoom = Math.min(MAX_CAMERA_ZOOM, Math.max(MIN_CAMERA_ZOOM, wanted));
-
-    // The slot is in cluster space, so it scales with the fit and the zoom
-    // before it becomes a pan in screen pixels.
-    const scale = this.displayBaseFitScale * zoom;
-    return {
-      panX: -slot.x * scale,
-      panY: -slot.y * scale,
-      zoom,
-    };
+    return this.rig.getFocused();
   }
 
   private slotFor(systemId: string): { x: number; y: number } {
@@ -1114,18 +991,11 @@ export class Galaxy {
      * "no non-uniform scale exists in the scene" was true and pointed away from
      * the answer.
      *
-     * `shouldAutoFitCamera` is what the other two assignment sites use to decide
-     * whether the *displayed* fit follows, and `layout` consulted neither. So
-     * somebody who had panned or zoomed had their view yanked back by a resize.
-     * Now the base moves always and the display moves only when the camera is
-     * still where the scene put it.
+     * A resize also used to yank back somebody who had panned or zoomed. Now
+     * the fit follows only when the camera is still where the scene put it —
+     * see `CameraRig.viewportChanged`.
      */
-    this.baseFitScale = this.fitScaleForReach(this.measureClusterReach());
-    if (this.shouldAutoFitCamera()) {
-      this.displayBaseFitScale = this.baseFitScale;
-    }
-
-    this.applyCamera();
+    this.rig.viewportChanged();
     this.applyNebulaReachScale();
     this.replaceNebula();
   }
@@ -1322,10 +1192,11 @@ export class Galaxy {
 
   private applyNebulaReachScale(): void {
     const nebula = this.cluster?.getChildByLabel("nebula");
-    if (!(nebula instanceof Container) || this.clusterReachValue <= 0) {
+    const settledReach = this.rig.getSettledReach();
+    if (!(nebula instanceof Container) || settledReach <= 0) {
       return;
     }
-    nebula.scale.set(this.measureClusterReach() / this.clusterReachValue);
+    nebula.scale.set(this.measureClusterReach() / settledReach);
   }
 
   private replaceNebula(): void {
