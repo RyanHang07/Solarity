@@ -66,8 +66,8 @@
     "semantic_hash": ""
   },
   "app/(app)/settings/settings-forms.tsx": {
-    "mtime": 1798049888.7174108,
-    "seen": 1798049983.7022731,
+    "mtime": 1798055684.0626342,
+    "seen": 1798056651.9172974,
     "ast_hash": "5585054ed8ea3161268619aa5f9853a3",
     "semantic_hash": ""
   },
@@ -96,26 +96,26 @@
     "semantic_hash": "c994f4a09ab113f837a5450b332beec6"
   },
   "app/actions/check-ins.ts": {
-    "mtime": 1798050710.3483653,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.0636363,
+    "seen": 1798056651.9172974,
     "ast_hash": "e7ae7038a1dcd7e6865782e7c60e6872",
     "semantic_hash": ""
   },
   "app/actions/circles.ts": {
-    "mtime": 1798050710.3533673,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.064636,
+    "seen": 1798056651.9172974,
     "ast_hash": "0ec3f86cbbd497cca10144339355a937",
     "semantic_hash": ""
   },
   "app/actions/goals.ts": {
-    "mtime": 1798050710.3543663,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.064636,
+    "seen": 1798056651.9172974,
     "ast_hash": "4d41e64d0d93124c8038d538da893ce9",
     "semantic_hash": ""
   },
   "app/actions/invites.ts": {
-    "mtime": 1798050710.355364,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.065636,
+    "seen": 1798056651.9172974,
     "ast_hash": "386f50c4e29263399ba4e715754aa897",
     "semantic_hash": ""
   },
@@ -126,32 +126,32 @@
     "semantic_hash": "901acaf2a7c61b8069b201fea180d175"
   },
   "app/actions/notifications.ts": {
-    "mtime": 1798050710.3573642,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.0676346,
+    "seen": 1798056651.9172974,
     "ast_hash": "9b45d7ccbe510b98d6ecbaca2d480072",
     "semantic_hash": ""
   },
   "app/actions/onboarding.ts": {
-    "mtime": 1798050905.2868888,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.0676346,
+    "seen": 1798056651.9172974,
     "ast_hash": "2d87a74f30141241edd6a1af46eca886",
     "semantic_hash": ""
   },
   "app/actions/push.ts": {
-    "mtime": 1798050710.3703647,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.0686343,
+    "seen": 1798056651.9172974,
     "ast_hash": "96f81b4f72cd1c5e163b60a1492e53c8",
     "semantic_hash": ""
   },
   "app/actions/settings.ts": {
-    "mtime": 1798050905.2858877,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.0696344,
+    "seen": 1798056651.9172974,
     "ast_hash": "28c293bfd998787e433bc2da0d28898e",
     "semantic_hash": ""
   },
   "app/actions/streak-decision.ts": {
-    "mtime": 1798050710.3733678,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.0706334,
+    "seen": 1798056651.9172974,
     "ast_hash": "2ee005f3db05a12fe700999781c34a83",
     "semantic_hash": ""
   },
@@ -306,8 +306,8 @@
     "semantic_hash": ""
   },
   "e2e/db.ts": {
-    "mtime": 1798055228.0278566,
-    "seen": 1798055364.6607814,
+    "mtime": 1798055684.0826359,
+    "seen": 1798056651.9172974,
     "ast_hash": "4784b920c9c733c2640cc1f5afbbc200",
     "semantic_hash": ""
   },
@@ -378,8 +378,8 @@
     "semantic_hash": "9e903e87875fec2471c2a56cf9dd15e1"
   },
   "e2e/roster.spec.ts": {
-    "mtime": 1798052566.1479638,
-    "seen": 1798052884.1090257,
+    "mtime": 1798055684.0826359,
+    "seen": 1798056651.9172974,
     "ast_hash": "2b44ab2c64f19c69aeed8fffc172ecba",
     "semantic_hash": ""
   },
@@ -522,9 +522,9 @@
     "semantic_hash": "6c11f25936cf306911f28e88ac4f7838"
   },
   "package.json": {
-    "mtime": 1798049823.9843926,
-    "seen": 1798049983.7022731,
-    "ast_hash": "583b8015c5be085a328dc5a155ed8b6c",
+    "mtime": 1798056076.939288,
+    "seen": 1798056651.9172974,
+    "ast_hash": "704296f3cf955e3e43f42b5d66a061b5",
     "semantic_hash": ""
   },
   "playwright.config.ts": {
@@ -1458,8 +1458,8 @@
     "semantic_hash": "061ea288b07d5e687be35c86d5eb7613"
   },
   "app/(app)/(shell)/sections.ts": {
-    "mtime": 1798049821.4414184,
-    "seen": 1798049983.7022731,
+    "mtime": 1798055684.0616357,
+    "seen": 1798056651.9172974,
     "ast_hash": "1153508c267fe139d8472158a8a3eeda",
     "semantic_hash": ""
   },
@@ -1524,8 +1524,8 @@
     "semantic_hash": "be911ba9a047266e926c259cfa124449"
   },
   "app/actions/moderation.ts": {
-    "mtime": 1798050710.3563645,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.0666342,
+    "seen": 1798056651.9172974,
     "ast_hash": "14fdbca7d5fc52676c837a0f1c114e3a",
     "semantic_hash": ""
   },
@@ -1980,8 +1980,8 @@
     "semantic_hash": "68126d856111e030aae54ca169a5758a"
   },
   "lib/galaxy/color.ts": {
-    "mtime": 1798049821.436417,
-    "seen": 1798049983.7022731,
+    "mtime": 1798055684.0926352,
+    "seen": 1798056651.9172974,
     "ast_hash": "0d243a275c946d116cb88e6d3333586c",
     "semantic_hash": ""
   },
@@ -1992,8 +1992,8 @@
     "semantic_hash": "f1ea541ec4fd026ad833bb943eddda87"
   },
   "lib/galaxy/constants.ts": {
-    "mtime": 1798049821.4374173,
-    "seen": 1798049983.7022731,
+    "mtime": 1798055684.093634,
+    "seen": 1798056651.9172974,
     "ast_hash": "22f877d28aee706f0f1d14a382a9a6be",
     "semantic_hash": ""
   },
@@ -2142,8 +2142,8 @@
     "semantic_hash": "6f393ab133d1af721f7e7bd869c47693"
   },
   "lib/galaxy/scene/Galaxy.ts": {
-    "mtime": 1798054303.2151132,
-    "seen": 1798054341.5303035,
+    "mtime": 1798055684.0946333,
+    "seen": 1798056651.9172974,
     "ast_hash": "53974aaa57aa80c4b8963d9a538f6496",
     "semantic_hash": ""
   },
@@ -2160,8 +2160,8 @@
     "semantic_hash": "131597b05a79436716489415a7582801"
   },
   "lib/galaxy/scene/OrbitPaths.ts": {
-    "mtime": 1798049927.6224241,
-    "seen": 1798049983.7022731,
+    "mtime": 1798055684.0956333,
+    "seen": 1798056651.9172974,
     "ast_hash": "8a272d1a70f1b034c62ebd3a21344ece",
     "semantic_hash": ""
   },
@@ -2184,8 +2184,8 @@
     "semantic_hash": "792f55b781bbaed8f0cb7781059536a3"
   },
   "lib/galaxy/scene/SkyAmbience.ts": {
-    "mtime": 1798049821.4394176,
-    "seen": 1798049983.7022731,
+    "mtime": 1798055684.0966344,
+    "seen": 1798056651.9172974,
     "ast_hash": "134eb0754384551d3ca03e01607b07fe",
     "semantic_hash": ""
   },
@@ -2196,20 +2196,20 @@
     "semantic_hash": "fb74e3c0fbcc17b2b465c5e24c5c1d82"
   },
   "lib/galaxy/scene/SkyBridges.ts": {
-    "mtime": 1798049927.6314235,
-    "seen": 1798049983.7022731,
+    "mtime": 1798055684.097635,
+    "seen": 1798056651.9172974,
     "ast_hash": "bdf61096f49a1b204748dbad4a4576e0",
     "semantic_hash": ""
   },
   "lib/galaxy/scene/SolarSystem.ts": {
-    "mtime": 1798054303.236112,
-    "seen": 1798054341.5303035,
+    "mtime": 1798055684.098634,
+    "seen": 1798056651.9172974,
     "ast_hash": "964299c6021630246a4a8218d73d1008",
     "semantic_hash": ""
   },
   "lib/galaxy/scene/Starfield.ts": {
-    "mtime": 1798049821.4404163,
-    "seen": 1798049983.7022731,
+    "mtime": 1798055684.0996337,
+    "seen": 1798056651.9172974,
     "ast_hash": "5d16495057dd3ce46d2e86e74db06814",
     "semantic_hash": ""
   },
@@ -2262,8 +2262,8 @@
     "semantic_hash": "305f7deaee0afb4bb775f3cb853f843e"
   },
   "lib/galaxy/stars.ts": {
-    "mtime": 1798049821.4374173,
-    "seen": 1798049983.7022731,
+    "mtime": 1798055684.0996337,
+    "seen": 1798056651.9172974,
     "ast_hash": "114fc59f1cecbab18b55e5cfb073bc13",
     "semantic_hash": ""
   },
@@ -2274,8 +2274,8 @@
     "semantic_hash": "b0dfffdae3cb694093fccc96e0117fac"
   },
   "lib/galaxy/systems/OrbitSystem.ts": {
-    "mtime": 1798049821.438418,
-    "seen": 1798049983.7022731,
+    "mtime": 1798055684.1006343,
+    "seen": 1798056651.9172974,
     "ast_hash": "ec05a6e652d236e1fd0e95a1b6b02fc7",
     "semantic_hash": ""
   },
@@ -2346,8 +2346,8 @@
     "semantic_hash": "3eba1dd3209636732490f70f95c8dabc"
   },
   "lib/galaxy/systems/orbitRefitCoordinator.ts": {
-    "mtime": 1798049821.4404163,
-    "seen": 1798049983.7022731,
+    "mtime": 1798055684.101635,
+    "seen": 1798056651.9172974,
     "ast_hash": "9e84e4fa3261f8d5679306eb6d25a3cd",
     "semantic_hash": ""
   },
@@ -2484,8 +2484,8 @@
     "semantic_hash": ""
   },
   "components/landing/solar-hero.tsx": {
-    "mtime": 1798053576.3114843,
-    "seen": 1798053694.7505338,
+    "mtime": 1798055684.0776339,
+    "seen": 1798056651.9172974,
     "ast_hash": "c12d5ebe7067dc2a558d2acda31c8da4",
     "semantic_hash": ""
   },
@@ -2496,8 +2496,8 @@
     "semantic_hash": ""
   },
   "components/marks/marks.tsx": {
-    "mtime": 1798049821.4414184,
-    "seen": 1798049983.7022731,
+    "mtime": 1798055684.0786335,
+    "seen": 1798056651.9172974,
     "ast_hash": "673d472fb7ee1491a579a26fa303d7bd",
     "semantic_hash": ""
   },
@@ -2568,8 +2568,8 @@
     "semantic_hash": ""
   },
   "components/ui/check.tsx": {
-    "mtime": 1798049888.7677653,
-    "seen": 1798049983.7022731,
+    "mtime": 1798055684.0796342,
+    "seen": 1798056651.9172974,
     "ast_hash": "9cf0bde5c2ab82512e9210665aa5aaaf",
     "semantic_hash": ""
   },
@@ -2592,92 +2592,92 @@
     "semantic_hash": ""
   },
   "lib/supabase/check-username.ts": {
-    "mtime": 1798050905.19589,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.102635,
+    "seen": 1798056651.9172974,
     "ast_hash": "65d9977256c621e0612b6bc6d7cce8b2",
     "semantic_hash": ""
   },
   "lib/supabase/require-user.ts": {
-    "mtime": 1798050797.4848337,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.103634,
+    "seen": 1798056651.9172974,
     "ast_hash": "5a0baadaff47cf760f5dc6b318028e89",
     "semantic_hash": ""
   },
   "lib/username.test.ts": {
-    "mtime": 1798050802.603923,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.103634,
+    "seen": 1798056651.9172974,
     "ast_hash": "7e67ca1d00f7dfe3aa1195aa1996ff3e",
     "semantic_hash": ""
   },
   "lib/username.ts": {
-    "mtime": 1798050802.5819225,
-    "seen": 1798050978.8812685,
+    "mtime": 1798055684.1046348,
+    "seen": 1798056651.9172974,
     "ast_hash": "7a4b0a6d2504ed161c2f5e6886fa3cd3",
     "semantic_hash": ""
   },
   "components/landing/hero-scene/config.ts": {
-    "mtime": 1798053557.0421472,
-    "seen": 1798053694.7505338,
+    "mtime": 1798055684.0726342,
+    "seen": 1798056651.9172974,
     "ast_hash": "00b4362cecb080e9e2d6598d2404a4d3",
     "semantic_hash": ""
   },
   "components/landing/hero-scene/goal-label.ts": {
-    "mtime": 1798053557.0451446,
-    "seen": 1798053694.7505338,
+    "mtime": 1798055684.0726342,
+    "seen": 1798056651.9172974,
     "ast_hash": "786ac0089569922d1c80c81c7366db61",
     "semantic_hash": ""
   },
   "components/landing/hero-scene/kit.ts": {
-    "mtime": 1798053557.0431435,
-    "seen": 1798053694.7505338,
+    "mtime": 1798055684.073635,
+    "seen": 1798056651.9172974,
     "ast_hash": "e26e9eaa71f0a0650ef361834f028fc3",
     "semantic_hash": ""
   },
   "components/landing/hero-scene/planets.ts": {
-    "mtime": 1798053576.3104832,
-    "seen": 1798053694.7505338,
+    "mtime": 1798055684.073635,
+    "seen": 1798056651.9172974,
     "ast_hash": "5261eb86d28b151c1bf2f39f5256cec8",
     "semantic_hash": ""
   },
   "components/landing/hero-scene/pointer.ts": {
-    "mtime": 1798053557.0451446,
-    "seen": 1798053694.7505338,
+    "mtime": 1798055684.0746338,
+    "seen": 1798056651.9172974,
     "ast_hash": "17fde0d7cc85e0affb05456ed81a957d",
     "semantic_hash": ""
   },
   "components/landing/hero-scene/scene.ts": {
-    "mtime": 1798053576.3114843,
-    "seen": 1798053694.7505338,
+    "mtime": 1798055684.0756338,
+    "seen": 1798056651.9172974,
     "ast_hash": "e62a73a39af65f8430691d7eca80e654",
     "semantic_hash": ""
   },
   "components/landing/hero-scene/stars.ts": {
-    "mtime": 1798053557.0441482,
-    "seen": 1798053694.7505338,
+    "mtime": 1798055684.0756338,
+    "seen": 1798056651.9172974,
     "ast_hash": "550864c92d8661ee2c4f663a41f4a95b",
     "semantic_hash": ""
   },
   "components/landing/hero-scene/sun.ts": {
-    "mtime": 1798053557.0431435,
-    "seen": 1798053694.7505338,
+    "mtime": 1798055684.0766337,
+    "seen": 1798056651.9172974,
     "ast_hash": "85f344d73be15fa7cd7f91c76fa3f842",
     "semantic_hash": ""
   },
   "components/landing/hero-scene/textures.ts": {
-    "mtime": 1798053557.0431435,
-    "seen": 1798053694.7505338,
+    "mtime": 1798055684.0766337,
+    "seen": 1798056651.9172974,
     "ast_hash": "5b4a9a9c5a742cf8cfb79e410fe0ce8e",
     "semantic_hash": ""
   },
   "lib/galaxy/scene/CameraRig.ts": {
-    "mtime": 1798054312.0531287,
-    "seen": 1798054341.5303035,
+    "mtime": 1798055684.0946333,
+    "seen": 1798056651.9172974,
     "ast_hash": "24b4946ab10a7e8969d3833397ea9a3b",
     "semantic_hash": ""
   },
   "lib/galaxy/scene/OrbitRefit.ts": {
-    "mtime": 1798053884.9785151,
-    "seen": 1798054341.5303035,
+    "mtime": 1798055684.0966344,
+    "seen": 1798056651.9172974,
     "ast_hash": "9343f9f40876e37bf0431201e72fd0d4",
     "semantic_hash": ""
   }
