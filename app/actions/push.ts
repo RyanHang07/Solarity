@@ -1,6 +1,7 @@
 "use server"
 
 import { createClient } from "@/lib/supabase/server"
+import { requireUser } from "@/lib/supabase/require-user"
 import { toMessage, type ActionResult } from "@/lib/errors"
 import { dismissPushNudge } from "@/lib/push-nudge"
 
@@ -53,11 +54,9 @@ export type PushSubscriptionInput = {
 export async function subscribePush(
   sub: PushSubscriptionInput,
 ): Promise<ActionResult> {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase } = session.data
 
   // The RPC re-checks all of this. Doing it here too saves a round trip on the
   // one failure a browser can actually produce: a subscription that came back
@@ -94,11 +93,9 @@ export async function subscribePush(
  * service worker that no longer has a reason to show anything.
  */
 export async function unsubscribePush(endpoint: string): Promise<ActionResult> {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   const { error } = await supabase
     .from("push_subscriptions")

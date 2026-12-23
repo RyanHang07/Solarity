@@ -66,12 +66,13 @@ app/
   manifest.ts       web app manifest
 components/
   auth/             AuthShell, GoogleButton
-  landing/          the five-act landing and its canvas hero. Cloned from the
-                    catalog by scripts/port-landing.mjs
+  landing/          the five-act landing and its canvas hero. `solar-hero.tsx`
+                    is the component; `hero-scene/` is what it draws, and
+                    `hero-scene/config.ts` holds every tunable number
   marks/            the SVG glyphs and the corner/tick accents
   onboarding/       OnboardingShell
   shell/            AppNavDesktop, AppNavMobile
-  ui/               Panel, Field, Select, Checkbox, RadioGroup, the two buttons
+  ui/               Panel, Field, Select, Checkbox, the two buttons
   …                 plus the client components shared across route groups
 lib/
   avatar.ts         crop, re-encode, the fixed key
@@ -88,10 +89,13 @@ lib/
   security-headers.ts  the CSP and the fixed headers, in one place
   csp-report.ts     reads both spellings of a violation report
   site-url.ts       the origin an auth redirect goes back to
-  supabase/         browser client, server client, admin client, proxy helper
+  supabase/         browser client, server client, admin client, proxy helper, plus
+                    require-user.ts (every action's signed-in check) and
+                    check-username.ts (rate limit and availability)
   ratelimit.ts      Upstash limiters
   errors.ts         SQLSTATE → user-facing message
   profanity.ts      obscenity matcher
+  username.ts       the format and profanity rules — pure, unit-tested
   safe-redirect.ts  open-redirect guard for the `next=` parameter
 scripts/            one-off operator scripts; nothing here is bundled
 proxy.ts            session refresh + anonymous redirect + the nonce CSP

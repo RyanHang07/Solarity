@@ -353,7 +353,6 @@ Self-serve in-app deletion, not a support ticket: Apple requires it for apps off
 | Function | `verify_jwt` | Auth | Notes |
 |---|---|---|---|
 | `delete-account` | yes | caller's JWT | user id comes from the token, **never** the body |
-| `export-data` | yes | caller's JWT | runs as the user; RLS enforces isolation |
 | `purge-expired-photos` | no | `x-cron-secret` | scheduler-invoked; **fails closed** if the secret is unset |
 | `send-digest-push` | no | `x-cron-secret` | scheduler-invoked; **fails closed** if the secret or either VAPID key is unset. Reads two sources since migration 112 — `notifications` for events, `digest_snapshots` for digests |
 

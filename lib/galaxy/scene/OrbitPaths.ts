@@ -1,4 +1,4 @@
-import { Container, Graphics } from "pixi.js";
+import { Graphics } from "pixi.js";
 import { mixColor } from "../color";
 import type { ColorHex } from "../types";
 
@@ -90,22 +90,4 @@ export const paintOrbitRingAtRadius = (
     color: stroke.color,
     alpha: stroke.alpha,
   });
-};
-
-export const createOrbitPaths = (
-  rings: OrbitRing[],
-  flatten: number,
-  amounts?: ReadonlyMap<string, number>,
-  legibility = 1,
-): Container => {
-  const paths = new Container({ label: "orbit-paths" });
-  paths.eventMode = "none";
-  paths.zIndex = -1000;
-  for (const ring of rings) {
-    const graphic = new Graphics({ label: `orbit-ring-${ring.id}` });
-    graphic.eventMode = "none";
-    paintOrbitRing(graphic, ring, flatten, amounts?.get(ring.id), legibility);
-    paths.addChild(graphic);
-  }
-  return paths;
 };

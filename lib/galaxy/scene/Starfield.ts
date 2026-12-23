@@ -95,23 +95,6 @@ export class Starfield {
     });
   }
 
-  setStarScale(scale: number): void {
-    if (scale === this.starScale) {
-      return;
-    }
-    this.starScale = scale;
-    for (let index = 0; index < this.stars.length; index += 1) {
-      const star = this.stars[index];
-      const config = this.configs[index];
-      if (!star || !config) {
-        continue;
-      }
-      const size = config.size * scale;
-      star.particle.scaleX = size;
-      star.particle.scaleY = size;
-    }
-  }
-
   /**
    * How fast the whole field turns, in radians per second.
    *

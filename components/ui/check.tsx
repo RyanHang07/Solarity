@@ -1,7 +1,7 @@
 import type { InputHTMLAttributes, ReactNode } from "react"
 
 /* ------------------------------------------------------------------ *
- * Checkbox and radio.
+ * Checkbox.
  *
  * ## `ds-check` is `accent-color` and almost nothing else, on purpose
  *
@@ -72,67 +72,3 @@ export const Checkbox = ({
     </div>
   )
 }
-
-export type RadioOption = {
-  value: string
-  label: string
-  /** The line under this option. Each choice can explain itself. */
-  note?: ReactNode
-}
-
-/**
- * A radio group.
- *
- * **Not a `Segment`.** The segmented switch means "two readings of one screen";
- * these are settings with three or more values, at least one of which ("Never")
- * is a sentence rather than a word. A radio column also lets each option carry
- * its own explanation, which the check-in frequency needs and a segment has
- * nowhere to put.
- *
- * **A real `<fieldset>` and `<legend>`.** That is what gives the group a name a
- * screen reader announces once, rather than repeating it into every option's
- * label — and it is free, where an `aria-labelledby` arrangement is three
- * attributes that can drift.
- */
-export const RadioGroup = ({
-  legend,
-  name,
-  options,
-  value,
-  onChange,
-}: {
-  legend: string
-  name: string
-  options: readonly RadioOption[]
-  /** Uncontrolled: this seeds `defaultChecked`, so the form owns the state. */
-  value?: string
-  onChange?: (value: string) => void
-}) => (
-  <fieldset className="flex flex-col gap-2">
-    <legend className="ds-type-label ds-text-muted mb-1">{legend}</legend>
-    {options.map((option) => {
-      const noteId = option.note ? `${name}-${option.value}-note` : undefined
-      return (
-        <div key={option.value} className="flex flex-col gap-1">
-          <label className="flex items-center gap-2.5">
-            <input
-              type="radio"
-              name={name}
-              value={option.value}
-              defaultChecked={option.value === value}
-              onChange={onChange ? () => onChange(option.value) : undefined}
-              aria-describedby={noteId}
-              className="ds-check"
-            />
-            <span className="ds-text-primary">{option.label}</span>
-          </label>
-          {option.note ? (
-            <p id={noteId} className="ds-type-note ds-text-muted pl-[1.625rem]">
-              {option.note}
-            </p>
-          ) : null}
-        </div>
-      )
-    })}
-  </fieldset>
-)

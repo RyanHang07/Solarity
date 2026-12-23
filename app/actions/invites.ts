@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { requireUser } from "@/lib/supabase/require-user"
 import { enforce } from "@/lib/ratelimit"
 import { signAvatars } from "@/lib/supabase/avatar-urls"
 import { toMessage, type ActionResult } from "@/lib/errors"
@@ -26,11 +26,9 @@ export async function generateInviteLink(
   const groupId = formData.get("groupId")?.toString() ?? ""
   if (!groupId) return { ok: false, error: "Missing Circle." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   try {
     await enforce("inviteLink", user.id)
@@ -74,11 +72,9 @@ export async function revokeInviteLink(
   const groupId = formData.get("groupId")?.toString() ?? ""
   if (!groupId) return { ok: false, error: "Missing Circle." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase } = session.data
 
   // No role check here: `invite_links_update_admin` is the authority. RLS
   // filters rather than erroring, so a plain member gets zero rows and reads
@@ -125,11 +121,9 @@ export async function searchUsers(
   query: string,
   groupId: string,
 ): Promise<ActionResult<FoundUser[]>> {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   try {
     await enforce("searchUsers", user.id)
@@ -188,11 +182,9 @@ export async function inviteUser(
 ): Promise<ActionResult> {
   if (!groupId || !userId) return { ok: false, error: "Missing Circle or person." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   try {
     await enforce("inviteUser", user.id)

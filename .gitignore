@@ -71,6 +71,10 @@ graphify-out/cache/
 **/.graphify_root
 **/.graphify_analysis.json
 **/.graphify_labels.json
+**/.graphify_labels.json.sig
+# A 2 MB interactive picture of the graph. Generated, read by nothing, and big
+# enough that GitHub called this an HTML repository.
+graphify-out/graph.html
 
 # cursor
 .cursor/

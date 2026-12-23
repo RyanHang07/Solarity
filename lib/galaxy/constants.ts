@@ -34,7 +34,6 @@ export const COMPACT_ORBIT_LEGIBILITY = 1.45;
 
 export const isCompactLayout = (width: number, height: number): boolean =>
   width <= COMPACT_MAX_WIDTH || height <= COMPACT_MAX_HEIGHT;
-export const SUN_GROWTH_EASE_MS = 5000;
 export const SUN_DISPLAY_SCALE = 1.5;
 /** Stable layout seed — Sun size must not shift when only tint changes. */
 export const SUN_VISUAL_SEED = 0x7f4a21c3;
@@ -50,7 +49,6 @@ export const FX_SHINE_MS = 1100;
 export const FX_BURST_MS = 720;
 export const FX_DAY_CLOSED_MS = 980;
 export const FX_NEBULA_MS = 640;
-export const NEBULA_STAMPS_PER_LOBE = 5;
 export const ORBIT_SPIN_UP_MS = 2500;
 export const ORBIT_REFIT_MS = 900;
 export const CAMERA_FIT_MS = 700;

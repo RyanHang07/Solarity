@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { requireUser } from "@/lib/supabase/require-user"
 import { enforce } from "@/lib/ratelimit"
 import { containsProfanity } from "@/lib/profanity"
 import { toMessage, type ActionResult } from "@/lib/errors"
@@ -24,11 +24,9 @@ export async function createGoal(
   const title = formData.get("title")?.toString().trim() ?? ""
   const categorySlug = formData.get("category")?.toString() ?? ""
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   // Cheap local checks before metering. See lib/ratelimit.ts.
   if (!title || title.length > TITLE_MAX) {
@@ -136,11 +134,9 @@ export async function archiveGoal(
   const goalId = formData.get("goalId")?.toString() ?? ""
   if (!goalId) return { ok: false, error: "Missing goal." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase } = session.data
 
   // No `.eq("user_id", …)`: the RLS UPDATE policy already restricts this to
   // goals you own. RLS filters silently rather than erroring, though, so the
@@ -200,11 +196,9 @@ export async function achieveGoal(
   const goalId = formData.get("goalId")?.toString() ?? ""
   if (!goalId) return { ok: false, error: "Missing goal." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase } = session.data
 
   const { data, error } = await supabase
     .from("goals")
@@ -269,11 +263,9 @@ export async function setGoalDeadline(
     return { ok: false, error: "Pick a date, or clear the field to remove it." }
   }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   const { data, error } = await supabase
     .from("goals")
@@ -322,11 +314,9 @@ export async function setCircleVisibility(
 
   if (!goalId || !groupId) return { ok: false, error: "Missing goal or Circle." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   // Checked here as well as in the policies, because **an RLS refusal carries
   // no HINT**. Every raise in the RPCs does, which is what `lib/errors.ts`
@@ -430,11 +420,9 @@ export async function setHiddenEverywhere(
   const hide = formData.get("hidden") === "on"
   if (!goalId) return { ok: false, error: "Missing goal." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   // `.select()` because RLS filters silently: without a returned row there is
   // no way to tell "updated" from "the policy declined", and both look like

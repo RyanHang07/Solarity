@@ -210,7 +210,7 @@ export function TodayScreenForm({ current }: { current: string }) {
       className="flex scroll-mt-6 flex-col gap-2"
     >
       {/*
-        **A `<span>` rather than the `RadioGroup`'s own `<legend>`**, because
+        **A `<span>` rather than a `<fieldset>` and `<legend>`**, because
         this form's accessible name comes from `aria-label` on the `<form>` and
         a `<fieldset>` here would announce "Daily check-in screen" twice —
         once as the landmark, once as the group. The radios below are plain

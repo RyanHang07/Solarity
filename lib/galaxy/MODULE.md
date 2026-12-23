@@ -42,6 +42,9 @@ No file in this folder may import `src/playground`, `src/adapters`, React, or Ne
 | File | Responsibility |
 |------|----------------|
 | `Galaxy.ts` | Scene orchestrator: diff, FX, tick, layout |
+| `CameraRig.ts` | Pan, zoom, focus, and fitting the cluster to the frame |
+| `SolarSystem.ts` | One member: sun, planets, rings, day-closed and shine FX |
+| `OrbitRefit.ts` | Animates one system's orbits to new radii |
 | `SkyAmbience.ts` | Tiered shooting stars / asteroids (not Starfield) |
 | `Starfield.ts` | Achievement stars rendering |
 | `Sun.ts` | Sun corona + surface tick |
@@ -62,7 +65,7 @@ No file in this folder may import `src/playground`, `src/adapters`, React, or Ne
 | `fxQueue.ts` | Timed animation queue |
 | `OrbitSystem.ts` | Orbit bodies, pose, tick |
 | `orbitLayout.ts` | Orbit radius ladder by planet count |
-| `orbitRefitCoordinator.ts` | Smooth orbit radius transitions |
+| `orbitRefitCoordinator.ts` | When a refit may start (it waits for bursts) |
 | `nebulaClusters.ts` | Nebula colour weights from categories |
 | `starMilestones.ts` | `achievementTier` from count |
 | `skyAmbienceProfile.ts` | Tier 0–3 sky params + labels |

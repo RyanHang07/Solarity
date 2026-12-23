@@ -1,6 +1,6 @@
 "use server"
 
-import { createClient } from "@/lib/supabase/server"
+import { requireUser } from "@/lib/supabase/require-user"
 import { toMessage, type ActionResult } from "@/lib/errors"
 import { TAB_NOTIFICATION_TYPES } from "@/lib/notification-types"
 
@@ -29,11 +29,9 @@ import { TAB_NOTIFICATION_TYPES } from "@/lib/notification-types"
  * see `lib/notification-types.ts`.
  */
 export async function markNotificationsRead(): Promise<ActionResult> {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   // `.eq("user_id", …)` alongside the policy, not instead of it. RLS bounds
   // what you *may* write; this states what this action *means* to write, and a

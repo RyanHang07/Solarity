@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
-import { createClient } from "@/lib/supabase/server"
+import { requireUser } from "@/lib/supabase/require-user"
 import { enforce } from "@/lib/ratelimit"
 import { containsProfanity } from "@/lib/profanity"
 import { toMessage, type ActionResult } from "@/lib/errors"
@@ -30,11 +30,9 @@ export async function createCircle(
 ): Promise<ActionResult<{ groupId: string }>> {
   const name = formData.get("name")?.toString().trim() ?? ""
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase, user } = session.data
 
   // Cheap local checks run BEFORE the rate limit, so a rejected attempt costs
   // nothing. Spending a daily allowance on a typo or a filtered word is a
@@ -87,11 +85,9 @@ export async function archiveCircle(
   const groupId = formData.get("groupId")?.toString() ?? ""
   if (!groupId) return { ok: false, error: "Missing Circle." }
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { ok: false, error: "Please sign in again." }
+  const session = await requireUser()
+  if (!session.ok) return session
+  const { supabase } = session.data
 
   const { error } = await supabase.rpc("archive_circle", { p_group_id: groupId })
   if (error) return { ok: false, error: toMessage(error) }

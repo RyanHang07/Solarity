@@ -4,12 +4,6 @@ import type { ColorHex, StarConfig } from "./types";
 
 const SURFACE_MARGIN = 0.04;
 
-/** @deprecated Ring band kept for older tests; stars now fill the canvas. */
-export const STAR_BAND = {
-  inner: 0.38,
-  outer: 0.48,
-} as const;
-
 /** Deterministic 1–3 stars per achievement from its seed. */
 export const achievementStarCount = (seed: number): number =>
   1 + (seed % 3);
