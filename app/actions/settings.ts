@@ -2,16 +2,14 @@
 
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
-import { createClient, createAdminClient } from "@/lib/supabase/server"
+import { createClient } from "@/lib/supabase/server"
 import { requireUser } from "@/lib/supabase/require-user"
+import { checkUsernameFree } from "@/lib/supabase/check-username"
+import { usernameProblem } from "@/lib/username"
 import { enforce } from "@/lib/ratelimit"
-import { containsProfanity } from "@/lib/profanity"
 import { AVATAR_BUCKET, AVATAR_URL_TTL_SECONDS, avatarKey } from "@/lib/avatar"
 import { toMessage, type ActionResult } from "@/lib/errors"
 import { TERMS_VERSION } from "@/lib/legal"
-
-/** Mirrors users_username_format, so a refusal is a sentence and not a 23514. */
-const USERNAME_RE = /^[A-Za-z0-9_]{3,30}$/
 
 /**
  * The settings page holds only controls whose backend already exists.
@@ -52,12 +50,8 @@ export async function updateUsername(
   if (!session.ok) return session
   const { supabase, user } = session.data
 
-  if (!USERNAME_RE.test(username)) {
-    return { ok: false, error: "3–30 characters, letters, numbers and underscores only." }
-  }
-  if (containsProfanity(username)) {
-    return { ok: false, error: "Please choose a different username." }
-  }
+  const problem = usernameProblem(username)
+  if (problem) return { ok: false, error: problem }
 
   const { data: profile } = await supabase
     .from("users")
@@ -74,24 +68,8 @@ export async function updateUsername(
     return { ok: true, data: undefined }
   }
 
-  try {
-    await enforce("onboarding", user.id)
-  } catch (e) {
-    return { ok: false, error: toMessage(e) }
-  }
-
-  // Message quality only; the real guard is users_username_lower_key raising
-  // 23505. Needs the admin client because RLS hides users outside your Circles,
-  // which would make every name look free.
-  const admin = createAdminClient()
-  const { data: taken } = await admin
-    .from("users")
-    .select("id")
-    .ilike("username", username)
-    .neq("id", user.id)
-    .maybeSingle()
-
-  if (taken) return { ok: false, error: "That username is taken." }
+  const free = await checkUsernameFree(user.id, username)
+  if (!free.ok) return free
 
   const { error } = await supabase.rpc("complete_onboarding", {
     p_username: username,

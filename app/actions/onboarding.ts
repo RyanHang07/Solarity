@@ -2,17 +2,14 @@
 
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
-import { createAdminClient } from "@/lib/supabase/server"
 import { requireUser } from "@/lib/supabase/require-user"
-import { enforce } from "@/lib/ratelimit"
-import { containsProfanity } from "@/lib/profanity"
+import { checkUsernameFree } from "@/lib/supabase/check-username"
+import { usernameProblem } from "@/lib/username"
 import { toMessage, type ActionResult } from "@/lib/errors"
 import { TERMS_VERSION } from "@/lib/legal"
 import { safeRedirect } from "@/lib/safe-redirect"
 import { isSunPresetId } from "@/lib/galaxy/data"
 import { createGoal } from "./goals"
-
-const USERNAME_RE = /^[A-Za-z0-9_]{3,30}$/
 
 /**
  * Sets the username and check-in timezone, and doubles as the rename path —
@@ -31,46 +28,15 @@ export async function completeOnboarding(
   const { supabase, user } = session.data
 
   // Cheap local checks first, so a rejected attempt costs no allowance.
-  // Picking a username is guess-and-retry by nature; charging for each guess
-  // would lock people out of onboarding for fumbling their own name.
-
-  // Mirrors users_username_format, so the person gets a sentence rather than a
-  // constraint violation.
-  if (!USERNAME_RE.test(username)) {
-    return {
-      ok: false,
-      error: "3–30 characters, letters, numbers and underscores only.",
-    }
-  }
-
-  if (containsProfanity(username)) {
-    return { ok: false, error: "Please choose a different username." }
-  }
+  const problem = usernameProblem(username)
+  if (problem) return { ok: false, error: problem }
 
   if (!timezone) {
     return { ok: false, error: "We couldn't detect your timezone. Please pick one." }
   }
 
-  // Immediately before the first call that leaves this process. The
-  // availability check below is a real database round trip, so it is metered.
-  try {
-    await enforce("onboarding", user.id)
-  } catch (e) {
-    return { ok: false, error: toMessage(e) }
-  }
-
-  // Message-quality pre-check only; the real guard is users_username_lower_key
-  // raising 23505 below. Needs the admin client because RLS hides users outside
-  // your Circles, which would make every name look free.
-  const admin = createAdminClient()
-  const { data: taken } = await admin
-    .from("users")
-    .select("id")
-    .ilike("username", username)
-    .neq("id", user.id)
-    .maybeSingle()
-
-  if (taken) return { ok: false, error: "That username is taken." }
+  const free = await checkUsernameFree(user.id, username)
+  if (!free.ok) return free
 
   const { error } = await supabase.rpc("complete_onboarding", {
     p_username: username,
@@ -79,7 +45,6 @@ export async function completeOnboarding(
     // acceptance; only a first one writes.
     p_terms_version: TERMS_VERSION,
   })
-
   if (error) return { ok: false, error: toMessage(error) }
 
   // The app layout reads `username` to decide whether to send people here.

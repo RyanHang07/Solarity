@@ -88,10 +88,13 @@ lib/
   security-headers.ts  the CSP and the fixed headers, in one place
   csp-report.ts     reads both spellings of a violation report
   site-url.ts       the origin an auth redirect goes back to
-  supabase/         browser client, server client, admin client, proxy helper
+  supabase/         browser client, server client, admin client, proxy helper, plus
+                    require-user.ts (every action's signed-in check) and
+                    check-username.ts (rate limit and availability)
   ratelimit.ts      Upstash limiters
   errors.ts         SQLSTATE → user-facing message
   profanity.ts      obscenity matcher
+  username.ts       the format and profanity rules — pure, unit-tested
   safe-redirect.ts  open-redirect guard for the `next=` parameter
 scripts/            one-off operator scripts; nothing here is bundled
 proxy.ts            session refresh + anonymous redirect + the nonce CSP

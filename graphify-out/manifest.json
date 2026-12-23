@@ -96,28 +96,28 @@
     "semantic_hash": "c994f4a09ab113f837a5450b332beec6"
   },
   "app/actions/check-ins.ts": {
-    "mtime": 1787398322.7773838,
-    "seen": 1787475564.9582171,
-    "ast_hash": "273af1a72d239db78e57007828c6d043",
-    "semantic_hash": "273af1a72d239db78e57007828c6d043"
+    "mtime": 1798050710.3483653,
+    "seen": 1798050978.8812685,
+    "ast_hash": "e7ae7038a1dcd7e6865782e7c60e6872",
+    "semantic_hash": ""
   },
   "app/actions/circles.ts": {
-    "mtime": 1786598325.1362894,
-    "seen": 1787290354.8154886,
-    "ast_hash": "9a08b02575f34f05110e31754482ef31",
-    "semantic_hash": "9a08b02575f34f05110e31754482ef31"
+    "mtime": 1798050710.3533673,
+    "seen": 1798050978.8812685,
+    "ast_hash": "0ec3f86cbbd497cca10144339355a937",
+    "semantic_hash": ""
   },
   "app/actions/goals.ts": {
-    "mtime": 1788467085.0852292,
-    "seen": 1788510255.6522148,
-    "ast_hash": "caa9b8c407aab13f55fe7b4897f9d114",
-    "semantic_hash": "caa9b8c407aab13f55fe7b4897f9d114"
+    "mtime": 1798050710.3543663,
+    "seen": 1798050978.8812685,
+    "ast_hash": "4d41e64d0d93124c8038d538da893ce9",
+    "semantic_hash": ""
   },
   "app/actions/invites.ts": {
-    "mtime": 1788239026.6219838,
-    "seen": 1788287212.5037687,
-    "ast_hash": "8d12dd5af11a0988e3f281d98cccf05d",
-    "semantic_hash": "8d12dd5af11a0988e3f281d98cccf05d"
+    "mtime": 1798050710.355364,
+    "seen": 1798050978.8812685,
+    "ast_hash": "386f50c4e29263399ba4e715754aa897",
+    "semantic_hash": ""
   },
   "app/actions/join.ts": {
     "mtime": 1786743495.3764765,
@@ -126,34 +126,34 @@
     "semantic_hash": "901acaf2a7c61b8069b201fea180d175"
   },
   "app/actions/notifications.ts": {
-    "mtime": 1787374394.9882288,
-    "seen": 1787475564.9592168,
-    "ast_hash": "4753d43bc377b1c66cdd8a103efa5c75",
-    "semantic_hash": "4753d43bc377b1c66cdd8a103efa5c75"
+    "mtime": 1798050710.3573642,
+    "seen": 1798050978.8812685,
+    "ast_hash": "9b45d7ccbe510b98d6ecbaca2d480072",
+    "semantic_hash": ""
   },
   "app/actions/onboarding.ts": {
-    "mtime": 1788508068.3072813,
-    "seen": 1788510255.6532156,
-    "ast_hash": "0fb6de88bef58c2b5baadfe6498a6a77",
-    "semantic_hash": "0fb6de88bef58c2b5baadfe6498a6a77"
+    "mtime": 1798050905.2868888,
+    "seen": 1798050978.8812685,
+    "ast_hash": "2d87a74f30141241edd6a1af46eca886",
+    "semantic_hash": ""
   },
   "app/actions/push.ts": {
-    "mtime": 1788238265.0161524,
-    "seen": 1788287212.504768,
-    "ast_hash": "137c2de7158d7e30367400842c3ead70",
-    "semantic_hash": "137c2de7158d7e30367400842c3ead70"
+    "mtime": 1798050710.3703647,
+    "seen": 1798050978.8812685,
+    "ast_hash": "96f81b4f72cd1c5e163b60a1492e53c8",
+    "semantic_hash": ""
   },
   "app/actions/settings.ts": {
-    "mtime": 1788288602.1681974,
-    "seen": 1788309778.5435107,
-    "ast_hash": "8f532b86a724f82e3a241626b236b9e1",
-    "semantic_hash": "8f532b86a724f82e3a241626b236b9e1"
+    "mtime": 1798050905.2858877,
+    "seen": 1798050978.8812685,
+    "ast_hash": "28c293bfd998787e433bc2da0d28898e",
+    "semantic_hash": ""
   },
   "app/actions/streak-decision.ts": {
-    "mtime": 1786736362.3411334,
-    "seen": 1787290354.8154886,
-    "ast_hash": "6e27394a7966657ecb83ac7d1f4a7231",
-    "semantic_hash": "6e27394a7966657ecb83ac7d1f4a7231"
+    "mtime": 1798050710.3733678,
+    "seen": 1798050978.8812685,
+    "ast_hash": "2ee005f3db05a12fe700999781c34a83",
+    "semantic_hash": ""
   },
   "app/actions/today.ts": {
     "mtime": 1787024584.8403926,
@@ -1524,9 +1524,9 @@
     "semantic_hash": "be911ba9a047266e926c259cfa124449"
   },
   "app/actions/moderation.ts": {
-    "mtime": 1789159271.2704446,
-    "seen": 1798049983.7022731,
-    "ast_hash": "c24e3274ad6f1c26a36e9a1a03fd99d0",
+    "mtime": 1798050710.3563645,
+    "seen": 1798050978.8812685,
+    "ast_hash": "14fdbca7d5fc52676c837a0f1c114e3a",
     "semantic_hash": ""
   },
   "app/actions/profile.ts": {
@@ -2589,6 +2589,30 @@
     "mtime": 1789159271.4159434,
     "seen": 1798049983.7022731,
     "ast_hash": "d1bfe723e138a3f532a8d68f15bb0a56",
+    "semantic_hash": ""
+  },
+  "lib/supabase/check-username.ts": {
+    "mtime": 1798050905.19589,
+    "seen": 1798050978.8812685,
+    "ast_hash": "65d9977256c621e0612b6bc6d7cce8b2",
+    "semantic_hash": ""
+  },
+  "lib/supabase/require-user.ts": {
+    "mtime": 1798050797.4848337,
+    "seen": 1798050978.8812685,
+    "ast_hash": "5a0baadaff47cf760f5dc6b318028e89",
+    "semantic_hash": ""
+  },
+  "lib/username.test.ts": {
+    "mtime": 1798050802.603923,
+    "seen": 1798050978.8812685,
+    "ast_hash": "7e67ca1d00f7dfe3aa1195aa1996ff3e",
+    "semantic_hash": ""
+  },
+  "lib/username.ts": {
+    "mtime": 1798050802.5819225,
+    "seen": 1798050978.8812685,
+    "ast_hash": "7a4b0a6d2504ed161c2f5e6886fa3cd3",
     "semantic_hash": ""
   }
 }
