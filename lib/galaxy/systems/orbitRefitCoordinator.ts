@@ -62,10 +62,6 @@ export class OrbitRefitCoordinator {
     return this.shouldStartRefit();
   }
 
-  burstCancelled(planetId: string): void {
-    this.waitingBursts.delete(planetId);
-  }
-
   shouldStartRefit(): boolean {
     return (
       this.fromRadii.size > 0 &&

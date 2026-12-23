@@ -34,7 +34,6 @@ const motionOnServer = () => false
  *
  *   SunMark      the sun, as rays          — A1
  *   OrbitMark    the scene at 26px         — A2
- *   ClusterMark  three suns, a circle      — A5
  *   BracketedRule  [ ✳ ○ ✳ ] as a divider  — B1
  *   OrbitCorner  an orbit arc as a corner  — C2
  *   PhaseMark    crescent → full, on done  — A4
@@ -44,7 +43,7 @@ const motionOnServer = () => false
  * in `design-system.css`. Nothing here hardcodes a hex.
  * ------------------------------------------------------------------ */
 
-/** Eight tapered rays. The petal is one path, rotated — see `ClusterMark`. */
+/** Eight tapered rays. The petal is one path, rotated. */
 const RAY = "M0,-6 C3,-14 4,-24 0,-34 C-4,-24 -3,-14 0,-6 Z"
 
 const rays = (count: number) =>
@@ -111,39 +110,6 @@ export const OrbitMark = ({ size = 20, className = "", color }: MarkProps) => (
     <circle r="7" fill="currentColor" />
     <circle cx="30" cy="0" r="4" fill="currentColor" />
     <circle cx="-12" cy="12" r="3" fill="currentColor" fillOpacity="0.45" />
-  </svg>
-)
-
-/**
- * A5 — three suns.
- *
- * The reference's trio, and the one mark that is purely typographic: it sets
- * beside a line of copy the way an asterism does, which is why the centre one
- * is a shade larger. Three identical marks read as a loading state.
- */
-export const ClusterMark = ({ size = 44, className = "", color }: MarkProps) => (
-  <svg
-    viewBox="-60 -24 120 48"
-    width={size}
-    height={(size * 48) / 120}
-    className={className}
-    aria-hidden
-    focusable="false"
-    style={{ color }}
-  >
-    <g fill="currentColor">
-      {[
-        { x: -34, s: 0.44 },
-        { x: 0, s: 0.52 },
-        { x: 34, s: 0.44 },
-      ].map((item) => (
-        <g key={item.x} transform={`translate(${item.x},0) scale(${item.s})`}>
-          {rays(6).map((angle) => (
-            <path key={angle} d={RAY} transform={`rotate(${angle})`} />
-          ))}
-        </g>
-      ))}
-    </g>
   </svg>
 )
 

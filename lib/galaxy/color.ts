@@ -12,12 +12,6 @@ export const mixColor = (from: ColorHex, to: ColorHex, t: number): ColorHex => {
   return (mix(16) << 16) | (mix(8) << 8) | mix(0);
 };
 
-export const lightenColor = (color: ColorHex, amount = 40): ColorHex => {
-  const lift = (shift: number): number =>
-    Math.min(255, channel(color, shift) + amount);
-  return (lift(16) << 16) | (lift(8) << 8) | lift(0);
-};
-
 export const darkenColor = (color: ColorHex, amount = 40): ColorHex => {
   const drop = (shift: number): number =>
     Math.max(0, channel(color, shift) - amount);
@@ -91,11 +85,6 @@ export const rotateHue = (color: ColorHex, degrees: number): ColorHex => {
   let hue = h + degrees / 360;
   hue = hue - Math.floor(hue);
   return hslToRgb(hue, next, l);
-};
-
-export const setLightness = (color: ColorHex, lightness: number): ColorHex => {
-  const { h, s } = rgbToHsl(color);
-  return hslToRgb(h, s, Math.min(1, Math.max(0, lightness)));
 };
 
 export const relativeLuminance = (color: ColorHex): number => {

@@ -1,4 +1,4 @@
-import { Container, Graphics } from "pixi.js";
+import { Graphics } from "pixi.js";
 import type { ColorHex } from "../types";
 
 export type BridgeAnchor = {
@@ -144,13 +144,3 @@ export const convergenceAt = (t: number): number => {
   const wave = Math.sin(Math.PI * t);
   return CONVERGENCE_MAX * wave;
 };
-
-/** Anchors for every system, relative to the cluster's centre. */
-export const bridgeAnchorsFrom = (
-  systems: readonly { root: Container; sunColor: ColorHex }[],
-): BridgeAnchor[] =>
-  systems.map((system) => ({
-    x: system.root.x,
-    y: system.root.y,
-    color: system.sunColor,
-  }));

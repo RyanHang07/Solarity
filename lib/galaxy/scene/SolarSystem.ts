@@ -739,17 +739,6 @@ export class SolarSystem {
     );
   }
 
-  /** Recompute the reach from the current planets, without animating. */
-  refreshReach(animatingRefit: boolean): void {
-    const reach = nebulaReach(this.planets);
-    this.targetReach = reach;
-    if (animatingRefit && !this.host.reducedMotion) {
-      return;
-    }
-    this.displayReach = reach;
-    this.host.reachSettled();
-  }
-
   // ── planets ───────────────────────────────────────────────────────────────
 
   planetWrap(planetId: string): Container | null {

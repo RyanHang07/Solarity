@@ -53,24 +53,6 @@ export const createOrbitBody = (
   appearScale: 1,
 });
 
-export const projectOrbit = (
-  angle: number,
-  radius: number,
-  view: ViewRotation,
-): { x: number; y: number; depth: number } => {
-  const x = Math.cos(angle) * radius;
-  const z = Math.sin(angle) * radius;
-  const cosYaw = Math.cos(view.yaw);
-  const sinYaw = Math.sin(view.yaw);
-  const xr = x * cosYaw - z * sinYaw;
-  const zr = x * sinYaw + z * cosYaw;
-  return {
-    x: xr,
-    y: zr * Math.sin(view.tilt),
-    depth: zr * Math.cos(view.tilt),
-  };
-};
-
 export const lerpOrbitRadii = (
   bodies: OrbitBody[],
   fromById: ReadonlyMap<string, number>,
@@ -104,9 +86,9 @@ export const snapOrbitRadii = (
  * **The hot loop.** One sun's ten planets made this shape irrelevant; a Circle
  * of ten members is up to a hundred bodies, sixty times a second.
  *
- * `projectOrbit` is kept — it is the readable definition and the tests are
- * written against it — but it is not what runs here. Two things made it
- * unsuitable for the inner loop, and both are invisible at ten bodies:
+ * The obvious shape is a helper that projects one body and returns its
+ * position. Two things make that unsuitable here, and both are invisible at ten
+ * bodies:
  *
  * - **It recomputes `view`'s four trig values per body**, when `yaw` and
  *   `tilt` are fixed for the whole pass. Four hundred `Math.sin`/`Math.cos`

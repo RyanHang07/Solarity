@@ -14,15 +14,6 @@
  * both sides of the boundary can read it.
  */
 
-/**
- * Named badges rather than a number per section.
- *
- * The layout fetches the counts it can and hands back a map keyed by section;
- * a section with no entry simply has no badge. A future "3 pending requests" on
- * Profile is a key in that map, not an edit to the bar.
- */
-export type BadgeKey = string
-
 export type Section = {
   /** Stable id. Used as the badge-map key and as the React key. */
   key: string

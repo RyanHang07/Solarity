@@ -753,10 +753,6 @@ export class SkyAmbience {
     this.applyProfile();
   }
 
-  getTier(): number {
-    return this.tier;
-  }
-
   getAchieveBurstParams(): AchieveBurstParams {
     return this.profile.achieveBurst;
   }

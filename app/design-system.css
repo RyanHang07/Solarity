@@ -960,84 +960,6 @@ button.ds-phase:focus-visible {
 }
 
 /*
-  **A segmented switch between two readings of the same screen.**
-
-  Not tabs: tabs go somewhere, and the phone already has five of those glued to
-  the bottom. This stays on Overview and changes what it is *about* — your open
-  goals, or who is waiting on whom. Two answers to "how am I doing", and the
-  app's whole argument is that the second one is why the first one happens.
-
-  Recessed like a field, with the selected option raised out of it as a card.
-  That inversion is the entire affordance: the thing sitting proud is the thing
-  you are looking at, which needs no colour and survives being glanced at.
-*/
-.ds-segment {
-  display: inline-flex;
-  max-width: 100%;
-  padding: 3px;
-  border-radius: 4px;
-  border: 1px solid color-mix(in srgb, var(--ds-oatmeal) 22%, transparent);
-  background-color: var(--ds-abyss);
-}
-
-/*
-  **Four options do not fit 375px, and the token was designed for two.**
-
-  `Mine | Circle` sizes itself to its content and always fits. Admin's
-  `Pending | Reviewed | Actioned | Dismissed` did not — "Dismissed" ran off the
-  right edge of the phone, and the control silently lost an option rather than
-  looking broken, which is worse.
-
-  Scrolling was the wrong fix. A filter has to show its whole set: if you
-  cannot see that "Dismissed" exists you cannot know the list you are looking
-  at is a subset. So `[data-fill]` spends the full width instead, with every
-  option an equal share and tighter padding — 4 x 76px plus the border fits the
-  343px a 375 screen leaves after gutters.
-*/
-.ds-segment[data-fill] {
-  display: flex;
-  width: 100%;
-}
-
-.ds-segment[data-fill] .ds-segment-option {
-  flex: 1;
-  min-width: 0;
-  padding-inline: 0.35rem;
-  font-size: 0.8125rem;
-  text-align: center;
-  /* If a label still cannot fit, it truncates rather than pushing its
-     neighbours off — the row stays intact and the tooltip carries the word. */
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ds-segment-option {
-  border: 0;
-  cursor: pointer;
-  border-radius: 3px;
-  background: none;
-  padding: 0.35rem 0.9rem;
-  font-family: var(--font-ds-body);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--ds-oatmeal);
-  transition:
-    background-color 160ms ease,
-    color 160ms ease;
-}
-
-.ds-segment-option[aria-selected="true"] {
-  background-color: color-mix(in srgb, var(--ds-blue-fantastic) 90%, transparent);
-  color: var(--ds-palladian);
-}
-
-.ds-segment-option:focus-visible {
-  outline: 2px solid var(--ds-burning-flame);
-  outline-offset: 2px;
-}
-
-/*
   **The sun picker's swatches.**
 
   The ring was `ring-offset-[var(--background)]` — the *catalog's* background
@@ -1460,31 +1382,4 @@ button.ds-phase:focus-visible {
   cursor: not-allowed;
   opacity: 0.4;
   pointer-events: none;
-}
-
-.landing-preview-shell {
-  min-height: calc(100dvh - 4.5rem);
-}
-
-.landing-preview-mobile {
-  display: flex;
-  justify-content: center;
-  padding: 1.5rem 1rem 3rem;
-  background:
-    radial-gradient(
-      ellipse at 70% 20%,
-      color-mix(in srgb, var(--ds-burning-flame) 12%, transparent),
-      transparent 55%
-    ),
-    var(--ds-abyss);
-}
-
-.landing-preview-mobile .phone-frame {
-  border-color: color-mix(in srgb, var(--ds-oatmeal) 35%, transparent);
-  background: var(--ds-abyss);
-  color: var(--ds-palladian);
-}
-
-.landing-preview-mobile .phone-frame-scroll {
-  background: var(--ds-abyss);
 }

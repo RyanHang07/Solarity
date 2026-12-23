@@ -71,7 +71,7 @@ components/
   marks/            the SVG glyphs and the corner/tick accents
   onboarding/       OnboardingShell
   shell/            AppNavDesktop, AppNavMobile
-  ui/               Panel, Field, Select, Checkbox, RadioGroup, the two buttons
+  ui/               Panel, Field, Select, Checkbox, the two buttons
   …                 plus the client components shared across route groups
 lib/
   avatar.ts         crop, re-encode, the fixed key

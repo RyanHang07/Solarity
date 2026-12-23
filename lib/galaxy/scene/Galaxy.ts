@@ -296,14 +296,6 @@ export class Galaxy {
     };
   }
 
-  setOnPlanetSelect(handler?: (planetId: string) => void): void {
-    this.onPlanetSelect = handler;
-  }
-
-  setOnSystemSelect(handler?: (systemId: string) => void): void {
-    this.onSystemSelect = handler;
-  }
-
   private nebulaPreviewActive(): boolean {
     return this.previewNebula || Boolean(this.snapshot.nebulaPreview);
   }
