@@ -138,6 +138,11 @@ export async function clearRateLimits() {
   // that is right by accident stops being right the moment the cap changes.
   patterns.push("solarity:cspReport:*")
 
+  // Also IP-keyed, and the two tightest: `signUp` is 10 an hour and
+  // `passwordReset` 5, against about five and two per run of `sign-up.spec.ts`.
+  // Left out, a third run inside an hour is refused partway through that file.
+  patterns.push("solarity:signUp:*", "solarity:passwordReset:*")
+
   await deleteByPattern(patterns)
 }
 

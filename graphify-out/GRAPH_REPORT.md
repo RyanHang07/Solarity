@@ -1,16 +1,16 @@
 # Graph Report - solarity  (2026-12-23)
 
 ## Corpus Check
-- 445 files · ~356,036 words
+- 445 files · ~356,078 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2399 nodes · 5353 edges · 244 communities (179 shown, 65 thin omitted)
+- 2399 nodes · 5353 edges · 242 communities (177 shown, 65 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 103 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `922cf2d2`
+- Built from commit: `93e2445a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,7 +21,7 @@
 - createClient
 - settings.ts
 - Galaxy
-- mixColor
+- color.ts
 - enforce
 - Galaxy.ts
 - legal.ts
@@ -29,7 +29,6 @@
 - SolarSystem
 - toMessage
 - types.ts
-- (app)/settings/page.tsx
 - circle-activity.spec.ts
 - compilerOptions
 - clusterLayout.ts
@@ -63,15 +62,14 @@
 - public.build_daily_digests
 - scripts
 - 20260810042820_13_stats_and_streak_tables.sql
-- Sun.ts
+- SolarSystem.ts
 - buildSnapshot.ts
 - FxQueue
 - public.export_user_data
-- today-panel.tsx
+- photo-upload.ts
 - circles/[id]/page.tsx
 - StarConfig
 - 20260901180618_103_circle_activity_notifications.sql
-- color.ts
 - diffSnapshot.ts
 - deadlineLabel
 - cameraControls.ts
@@ -89,7 +87,7 @@
 - public.circle_roster
 - public.circle_roster
 - auth-shell.tsx
-- SolarSystem.ts
+- OrbitPaths.ts
 - 20260810044029_16_constraints_and_caps.sql
 - public.build_daily_digests
 - public.circle_roster
@@ -237,11 +235,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (244 total, 65 thin omitted)
+## Communities (242 total, 65 thin omitted)
 
 ### Community 0 - "Planet.ts"
-Cohesion: 0.21
-Nodes (17): createPlanet(), findParts(), paintPlanetAtmosphere(), paintPlanetForm(), paintPlanetGlow(), paintPlanetLook(), partsOf(), PlanetParts (+9 more)
+Cohesion: 0.18
+Nodes (20): createPlanet(), findParts(), paintPlanetAtmosphere(), paintPlanetForm(), paintPlanetGlow(), paintPlanetLook(), partsOf(), PlanetParts (+12 more)
 
 ### Community 1 - "push-client.ts"
 Cohesion: 0.06
@@ -257,15 +255,15 @@ Nodes (36): requestPasswordReset(), resendConfirmation(), signInWithGoogle(), si
 
 ### Community 4 - "settings.ts"
 Cohesion: 0.08
-Nodes (44): attachCheckinPhoto(), exportUserData(), MODES, setAvatar(), TodayMode, AvatarForm(), upload(), SAYS (+36 more)
+Nodes (36): blockedAccounts(), exportUserData(), MODES, pendingTimezone(), setAvatar(), TodayMode, updateNotificationPrefs(), updatePushShowsCircleName() (+28 more)
 
 ### Community 5 - "Galaxy"
 Cohesion: 0.11
 Nodes (6): isSelectableLabel(), mountGalaxy(), Galaxy, SystemHost, clampTilt(), ViewRotation
 
-### Community 6 - "mixColor"
-Cohesion: 0.17
-Nodes (19): darkenColor(), mixColor(), towardWhite(), GalaxyPalette, alphaHex(), createCoreTexture(), createDiscTexture(), cssHex() (+11 more)
+### Community 6 - "color.ts"
+Cohesion: 0.15
+Nodes (24): channel(), darkenColor(), hslToRgb(), hueToRgb(), mixColor(), relativeLuminance(), rgbToHsl(), rotateHue() (+16 more)
 
 ### Community 7 - "enforce"
 Cohesion: 0.11
@@ -294,10 +292,6 @@ Nodes (30): removeCheckinPhoto(), archiveCircle(), createCircle(), achieveGoal()
 ### Community 13 - "types.ts"
 Cohesion: 0.11
 Nodes (17): planetNodes(), snapshot(), sunOf(), sunOwnTextures(), systemOf(), SELF_SYSTEM_ID, singleSystemSnapshot(), sky() (+9 more)
-
-### Community 14 - "(app)/settings/page.tsx"
-Cohesion: 0.16
-Nodes (16): blockedAccounts(), pendingTimezone(), updateNotificationPrefs(), updatePushShowsCircleName(), updateTodayScreenMode(), metadata, SettingsPage(), MODES (+8 more)
 
 ### Community 15 - "circle-activity.spec.ts"
 Cohesion: 0.16
@@ -427,9 +421,9 @@ Nodes (17): name, private, scripts, build, dev, dev:lan, lint, preview (+9 more)
 Cohesion: 0.20
 Nodes (12): gmcs_set_updated_at, group_cycle_stats_set_updated_at, public.group_cycle_stats, public.group_daily_completion, public.group_member_category_stats, public.user_lifetime_stats, public.goal_categories, public.group_cycles (+4 more)
 
-### Community 48 - "Sun.ts"
-Cohesion: 0.22
-Nodes (15): SUN_VISUAL_SEED, clipDisk(), createSunGlowTexture(), createSunRayTexture(), createSunSurfaceTexture(), createSunVeilTexture(), cssHex(), createSun() (+7 more)
+### Community 48 - "SolarSystem.ts"
+Cohesion: 0.15
+Nodes (20): SUN_VISUAL_SEED, clipDisk(), createSunGlowTexture(), createSunRayTexture(), createSunSurfaceTexture(), createSunVeilTexture(), cssHex(), createSun() (+12 more)
 
 ### Community 49 - "buildSnapshot.ts"
 Cohesion: 0.16
@@ -439,9 +433,9 @@ Nodes (19): buildGalaxySnapshot(), BuildGalaxySnapshotInput, defaultRadius(), se
 Cohesion: 0.17
 Nodes (10): private.list_expired_photos(), public.export_user_data(), public.daily_completion, public.goal_categories, public.goals, public.group_members, public.groups, public.progress_entries (+2 more)
 
-### Community 52 - "today-panel.tsx"
-Cohesion: 0.18
-Nodes (11): checkIn(), setNoteSharing(), undoCheckIn(), TodayRoster(), GoalsPage(), metadata, TodayPanel(), CheckinPhoto() (+3 more)
+### Community 52 - "photo-upload.ts"
+Cohesion: 0.09
+Nodes (35): attachCheckinPhoto(), checkIn(), setNoteSharing(), undoCheckIn(), TodayRoster(), GoalsPage(), metadata, PhotoButton() (+27 more)
 
 ### Community 53 - "circles/[id]/page.tsx"
 Cohesion: 0.06
@@ -454,10 +448,6 @@ Nodes (3): Starfield, TwinkleStar, StarConfig
 ### Community 55 - "20260901180618_103_circle_activity_notifications.sql"
 Cohesion: 0.18
 Nodes (9): public.trg_first_checkin_notify, private.eligible_peers(), progress_entries_notify_first, public.trg_goal_achieved_notify(), public.group_members, public.groups, public.progress_entries, public.user_blocks (+1 more)
-
-### Community 56 - "color.ts"
-Cohesion: 0.47
-Nodes (8): channel(), hslToRgb(), hueToRgb(), relativeLuminance(), rgbToHsl(), rotateHue(), sunGlowBoost(), sunRadianceTint()
 
 ### Community 57 - "diffSnapshot.ts"
 Cohesion: 0.33
@@ -527,9 +517,9 @@ Nodes (9): public.circle_roster(), public.daily_completion, public.goal_categori
 Cohesion: 0.12
 Nodes (9): KNOWN, metadata, metadata, metadata, AuthShell(), LegalFooter(), OrbitMark(), CONTACT_EMAIL (+1 more)
 
-### Community 76 - "SolarSystem.ts"
-Cohesion: 0.20
-Nodes (11): ORBIT_IDLE_COLOR, OrbitRing, orbitStroke(), orbitStrokeAt(), paintOrbitRing(), paintOrbitRingAtRadius(), tickSunSurface(), orbitSpeedScale() (+3 more)
+### Community 76 - "OrbitPaths.ts"
+Cohesion: 0.39
+Nodes (6): ORBIT_IDLE_COLOR, OrbitRing, orbitStroke(), orbitStrokeAt(), paintOrbitRing(), paintOrbitRingAtRadius()
 
 ### Community 77 - "20260810044029_16_constraints_and_caps.sql"
 Cohesion: 0.22
@@ -765,9 +755,9 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `GalaxySnapshot` connect `types.ts` to `galaxy-view.tsx`, `Galaxy`, `Galaxy.ts`, `buildSnapshot.ts`, `data.ts`, `circles/[id]/page.tsx`, `planSnapshotFx.test.ts`, `diffSnapshot.ts`, `dashboard/page.tsx`, `snapshots.ts`?**
   _High betweenness centrality (0.040) - this node is a cross-community bridge._
-- **Why does `createClient()` connect `createClient` to `push-client.ts`, `settings.ts`, `enforce`, `legal.ts`, `toMessage`, `(app)/settings/page.tsx`, `today/page.tsx`, `admin.ts`, `today-panel.tsx`, `circles/[id]/page.tsx`, `errors.ts`, `dashboard/page.tsx`, `invites.ts`, `marks.tsx`?**
+- **Why does `createClient()` connect `createClient` to `push-client.ts`, `settings.ts`, `enforce`, `legal.ts`, `toMessage`, `today/page.tsx`, `admin.ts`, `photo-upload.ts`, `circles/[id]/page.tsx`, `errors.ts`, `dashboard/page.tsx`, `invites.ts`, `marks.tsx`?**
   _High betweenness centrality (0.038) - this node is a cross-community bridge._
-- **Why does `Database` connect `database.types.ts` to `supabase/proxy.ts`, `createClient`, `settings.ts`, `enforce`, `db.ts`, `userIdByEmail`, `circle-activity.spec.ts`, `today/page.tsx`, `admin.ts`, `today-panel.tsx`, `circles/[id]/page.tsx`, `photos.spec.ts`, `errors.ts`, `dashboard/page.tsx`, `requireEnv`, `snapshots.ts`?**
+- **Why does `Database` connect `database.types.ts` to `supabase/proxy.ts`, `createClient`, `settings.ts`, `enforce`, `db.ts`, `userIdByEmail`, `circle-activity.spec.ts`, `today/page.tsx`, `admin.ts`, `photo-upload.ts`, `circles/[id]/page.tsx`, `photos.spec.ts`, `errors.ts`, `dashboard/page.tsx`, `requireEnv`, `snapshots.ts`?**
   _High betweenness centrality (0.032) - this node is a cross-community bridge._
 - **What connects `npx`, `@playwright/mcp`, `metadata` to the rest of the system?**
   _296 weakly-connected nodes found - possible documentation gaps or missing edges._
